@@ -59,10 +59,11 @@ button:focus-visible{outline:3px solid var(--y);outline-offset:2px}
 </style>
 <main class="band" style="padding-top:14px">
 <div class="cab"><div class="scr">
-<canvas id="cv" width="960" height="540" aria-label="ゲーム画面"></canvas><div id="fx" aria-hidden="true"></div><style>#fx{position:absolute;left:0;top:0;width:100%;height:56.25%;pointer-events:none;z-index:2;overflow:hidden}#fx img{position:absolute;display:none;object-fit:cover;box-sizing:border-box;transform-origin:50% 50%}</style>
+<canvas id="cv" width="960" height="540" aria-label="ゲーム画面"></canvas><style>#fx{position:absolute;left:0;top:0;width:100%;height:56.25%;pointer-events:none;z-index:2;overflow:hidden}#fx img{position:absolute;display:none;object-fit:cover;box-sizing:border-box;transform-origin:50% 50%}</style>
 <button class="mute" id="mute" type="button">音：ON</button><button class="mute" id="fs" type="button" style="right:auto;left:10px" hidden>全画面</button><span id="soloui" hidden><button class="mute" id="rst0" type="button" style="right:auto;left:50%;transform:translateX(-110%)">ダメージを0に</button><button class="mute" id="soloq" type="button" style="right:auto;left:50%;transform:translateX(10%)">練習をやめる</button></span>
 <div class="over" id="menu">
   <h2>技術科ファイターズ</h2>
+  <p id="ver" style="margin:-4px 0 0;font-size:12px;opacity:.7">更新：12/10 23:40版</p>
   <div class="row seg" id="mode"><span class="lbl">あそびかた</span><button type="button" data-v="cpu" aria-pressed="true">CPUと対戦</button><button type="button" data-v="2p" aria-pressed="false">2人で対戦</button><button type="button" data-v="solo" aria-pressed="false">ひとりで練習</button><button type="button" data-v="net" aria-pressed="false">オンライン対戦</button></div>
   <div class="row" id="net" hidden>
     <span class="lbl">別のパソコンとインターネットで直接つないで対戦</span>
@@ -464,8 +465,7 @@ function emiPos(t0,pk,x0){const c=STAGE.x+STAGE.w/2,A=STAGE.w/2-50,ph=Math.asin(
  if(t0<55){const u=t0/55,e=1-(1-u)*(1-u);return{x:x0+(pk-x0)*e,y:STAGE.y,face:pk>x0?1:-1}}
  if(t0<=300){const a=(t0-55)*.05+ph;return{x:c+A*Math.sin(a),y:STAGE.y-Math.abs(Math.sin((t0-55)*.11))*80,face:Math.cos(a)>=0?1:-1}}
  const a=245*.05+ph,d=Math.cos(a)>=0?1:-1;return{x:c+A*Math.sin(a)+d*(t0-300)*14,y:STAGE.y,face:d}}
-const HIM={};for(const id of['hc1','hc2','hf1','hf2','hs1']){const e=document.getElementById(id);if(e&&e.getAttribute('src')){const im=new Image();im.decoding='sync';im.src=e.getAttribute('src');HIM[id]=im}}
-const FXI={};for(const id in HIM){const e=document.createElement('img');e.alt='';e.src=HIM[id].src;document.getElementById('fx').appendChild(e);FXI[id]=e}
+const HIM={},FXI={};for(const id of['hc1','hc2','hf1','hf2','hs1']){const e=document.getElementById(id);if(e){HIM[id]=e;FXI[id]=e}}
 function fxPut(id,x,y,w,h,rot,op,round,bc){const e=FXI[id];if(!e)return;e.style.display='block';e.style.left=(x/W*100)+'%';e.style.top=(y/H*100)+'%';e.style.width=(w/W*100)+'%';e.style.height=(h/H*100)+'%';e.style.transform='rotate('+(rot||0)+'rad)';e.style.opacity=op;e.style.borderRadius=round?'50%':'0';e.style.border=bc?'0':'0'}
 function fxFit(){const fx=document.getElementById('fx'),cv=document.getElementById('cv');if(!fx||!cv)return;const r=cv.getBoundingClientRect(),pr=fx.parentElement.getBoundingClientRect();if(!r.width||!r.height)return;
  const sc=Math.min(r.width/W,r.height/H),ox=r.left-pr.left+(r.width-W*sc)/2,oy=r.top-pr.top+(r.height-H*sc)/2,v=[ox,oy,W*sc,H*sc].map(n=>Math.round(n)+'px').join();if(fx.dataset.v!==v){fx.dataset.v=v;fx.style.left=Math.round(ox)+'px';fx.style.top=Math.round(oy)+'px';fx.style.width=Math.round(W*sc)+'px';fx.style.height=Math.round(H*sc)+'px'}}
@@ -473,7 +473,7 @@ function fxSync(){for(const id in FXI)FXI[id].style.display='none';if(S.ov.some(
  for(const o of S.ov){if(o.k==='help'){const t0=110-o.t,al=Math.min(1,t0/8,o.t/8),sl=Math.max(0,1-t0/14);for(const[id,side]of[['hc1',-1],['hc2',1]]){const w=210,h=280;fxPut(id,W/2+side*175-w/2+side*sl*500,110,w,h,side*.05,al)}}
   else if(o.k==='slot3'){for(let i=1;i<3;i++){const x=W/2-120+i*120;fxPut(i===1?'hf1':'hf2',x-30,108,60,60,0,1,true)}}
   else if(o.k==='suitc'){const t0=80-o.t,al=Math.min(1,t0/6,o.t/8),sl=Math.max(0,1-t0/12);fxPut('hs1',70-sl*600,80,420,343,-.04,al)}}}
-const HIMG=id=>{const im=HIM[id];return im&&im.complete&&im.naturalWidth?im:null};
+const HIMG=id=>null;
 function superMove(f){
  const d=f.def,n=f.n;let k=d.sup;S.shake=6;sfx(660,.3,'sawtooth',.05);
  const last=f.stocks===1&&S.mode!=='solo'&&!f.lastUsed&&LASTSUP[f.key];if(last){f.lastUsed=true;k=LASTSUP[f.key]}
