@@ -263,7 +263,7 @@ function proj(f,k,o={}){
  if(k==='ai')Object.assign(p,{vx:f.face*8.5,dmg:8,base:4,gr:.09,ang:40,r:13,life:70});
  if(k==='car')Object.assign(p,{x:f.x+f.face*36*sc,y:f.y-12,vx:f.face*9,g:.5,dmg:11,base:5,gr:.11,ang:35,r:16,life:75});
  if(k==='bowl')Object.assign(p,{x:f.x+f.face*30*sc,y:f.y-14,vx:f.face*7.5,g:.5,dmg:12,base:6,gr:.12,ang:30,r:14,life:90});
- if(k==='pk')Object.assign(p,{vy:3.5+Math.random()*2,g:.08,dmg:5,base:4,gr:.07,ang:70,r:9,life:240,boom:true,land:true});
+ if(k==='pk')Object.assign(p,{vy:3.5+Math.random()*2,g:.08,dmg:5,base:4,gr:.07,ang:70,r:9,life:240,boom:true,land:true,thru:true});
  Object.assign(p,o);P.push(p);return p}
 function shoot(f){
  const k=f.def.proj;f.cd=['rock','bag','imo','saw','cup','car','bowl'].includes(k)?50:38;f.mv=SHOT;f.mk='shot';f.mt=0;f.hl=[];
@@ -420,7 +420,7 @@ function updP(){
  for(const p of P){if(p.k==='hcar'){hcarStep(p);continue}p.vy+=p.g;p.vx+=p.ax||0;if(p.grow)p.r=Math.min(p.rmax||28,p.r+p.grow);p.x+=p.vx;p.y+=p.vy;p.life--;p.rot+=.25;
   if(p.k==='bag'&&p.life<40&&!p.o.dead&&Math.hypot(p.x-p.o.x,p.y-p.o.y+p.o.def.size)<30)p.life=0;
   if(p.k==='car'||p.k==='bowl'){const gy=STAGE.y-(p.k==='car'?12:14);if(p.x>STAGE.x-10&&p.x<STAGE.x+STAGE.w+10&&p.y>gy&&p.y<STAGE.y+24){p.y=gy;p.vy=0}}
-  else if(p.land&&p.vy>0&&((p.x>STAGE.x&&p.x<STAGE.x+STAGE.w&&p.y>=STAGE.y-4&&p.y<STAGE.y+30)||PLATS.some(q=>p.x>q.x&&p.x<q.x+q.w&&p.y>=q.y-4&&p.y-p.vy<q.y))){p.life=0;for(let i=0;i<4;i++)PT.push({x:p.x,y:p.y-3,vx:(Math.random()-.5)*2,vy:-Math.random()*1.5,l:12,c:'#fff6dc',r:2})}
+  else if(p.land&&p.vy>0&&((p.x>STAGE.x&&p.x<STAGE.x+STAGE.w&&p.y>=STAGE.y-4&&p.y<STAGE.y+30)||!p.thru&&PLATS.some(q=>p.x>q.x&&p.x<q.x+q.w&&p.y>=q.y-4&&p.y-p.vy<q.y))){p.life=0;for(let i=0;i<4;i++)PT.push({x:p.x,y:p.y-3,vx:(Math.random()-.5)*2,vy:-Math.random()*1.5,l:12,c:'#fff6dc',r:2})}
   else if(p.g>0&&p.y>STAGE.y&&p.x>STAGE.x&&p.x<STAGE.x+STAGE.w&&p.y<STAGE.y+30){p.life=0;if(p.boom)boom(p);else spark(p.x,p.y,'#c98a55',8,3)}
   for(const t of F){if(t===p.o||t.dead||t.out||t.inv>0||p.life<=0)continue;const[tx,ty,tr]=hurt(t);
    if(Math.hypot(p.x-tx,p.y-ty)<p.r+tr){if(p.k==='dart'){const r=Math.random(),dk=r<.2?2:r<.45?1:0;Object.assign(p,dk===2?{dmg:15,base:7,gr:.13,ang:40}:dk===1?{dmg:9,base:4,gr:.08,ang:30}:{dmg:4,base:2,gr:.04,ang:25});ov({k:'dartb',t:dk===2?44:34,n:dk,a:Math.round(tx),b:Math.round(ty)});if(dk===2){S.shake=8;sfx(1200,.25,'triangle',.06)}}if(p.boom)boom(p);else hit(t,p,Math.sign(p.vx)||Math.sign(t.x-p.x)||1,p.pow||1,p.x,p.y,p.o);p.life=0}}}
@@ -470,7 +470,7 @@ function superMove(f){
  if(k==='stockup'){ov({k:'girl',t:130,n,b:1});task(50,()=>{f.stocks++;for(let i=0;i<24;i++)PT.push({x:f.x+(Math.random()-.5)*50,y:f.y-f.def.size*2,vx:(Math.random()-.5)*3,vy:-1.5-Math.random()*2.5,l:50,c:Math.random()<.5?'#ff7ab8':'#ffd23f',r:5});sfx(990,.5,'triangle',.07);sfx(1320,.5,'triangle',.05)});return}
  if(k==='help'){ov({k:'help',t:95,n});S.freeze=95+108;sfx(520,.4,'square',.06);task(95,()=>{ov({k:'slot3',t:150,n,a:'777',b:1});sfx(700,.3,'square',.05)});
   task(95+108,()=>{ov({k:'flash',t:12});for(const t of others(f))blast(t,f,{dmg:42,base:10,gr:.19,ang:55});spark(f.x,f.y-f.def.size,'#ffd23f',50,8);S.shake=18;sfx(880,.7,'triangle',.08)});return}
- if(k==='tt'){const fall=Math.random()<.3;ov({k:'tt',t:175,n,a:fall?1:0});sfx(300,.4,'triangle',.05);
+ if(k==='tt'){const fall=Math.random()<.3;ov({k:'tt',t:175,n,a:fall?1:0});S.freeze=128;sfx(300,.4,'triangle',.05);
   if(fall)task(128,()=>{S.shake=14;sfx(1600,.3,'square',.08);sfx(200,.4,'sawtooth',.08);if(!f.dead&&!f.out){f.inv=0;ko(f)}});
   else task(128,()=>{const L=F.filter(t=>!t.dead&&!t.out),dm=L.map(t=>t.dmg);let p=dm.slice();for(let tries=0;tries<12;tries++){p=dm.slice().sort(()=>Math.random()-.5);if(p.some((v,i)=>v!==dm[i]))break}
    L.forEach((t,i)=>{t.dmg=p[i];t.flash=10;spark(t.x,t.y-t.def.size,'#5ef0ff',14,4)});ov({k:'flash',t:8});sfx(660,.3,'triangle',.06);sfx(990,.3,'triangle',.05)});return}
