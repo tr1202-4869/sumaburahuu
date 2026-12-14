@@ -108,7 +108,7 @@ button:focus-visible{outline:3px solid var(--y);outline-offset:2px}
 <div class="over" id="menu">
   <div class="row" id="rdyw"><button class="go sm" id="nready" type="button" style="background:#3aa65a;box-shadow:0 4px 0 #1f6b37" hidden>準備OK</button></div>
   <button class="go" id="start2" type="button" style="font-size:clamp(20px,3.2vw,36px);padding:10px 40px">バトル開始！</button>
-  <p id="ver" style="margin:-4px 0 0;font-size:12px;opacity:.7">更新：12/14 21:45版</p>
+  <p id="ver" style="margin:-4px 0 0;font-size:12px;opacity:.7">更新：12/14 22:25版</p>
   <div class="row seg" id="mode"><span class="lbl">あそびかた</span><button type="button" data-v="cpu" aria-pressed="true">CPUと対戦</button><button type="button" data-v="2p" aria-pressed="false">2人で対戦</button><button type="button" data-v="solo" aria-pressed="false">ひとりで練習</button><button type="button" data-v="net" aria-pressed="false">オンライン対戦</button></div>
   <div class="row" id="net" hidden>
     <span class="lbl">別のパソコンとインターネットで直接つないで対戦</span>
@@ -198,7 +198,7 @@ kbd{display:inline-block;min-width:26px;padding:1px 6px;border-radius:6px;backgr
     <li>ステージは「ふつう」「すこしひろい」「ひろい」「とてもひろい」から選べる。「うかぶ台」を「なし」にすると、地面だけのステージになる（オンラインではホストの設定になる）。とてもひろいは画面が少し引いて、足場も多い。オンラインではホストが選んだステージになる。</li>
     <li>「ひとりで練習」は練習あいてと1対1。ストックは減らず、必殺技は5秒で回復する。画面上の「最後の必殺：ON」にすると、必殺技がそのキャラの最後のストック用の特別版になる（何回でも使える）。あいての動きは「動かない」「ジャンプだけ」「CPUとして動く」から選べる。Rキーか画面上の「ダメージを0に」でダメージをリセット、「練習をやめる」でメニューへもどる。</li>
     <li>復帰技（上＋B技）はキャラごとにちがう。ギャンブラー＝ヨーヨーを投げて引っぱり上がる、ミスター映画館＝ワイヤーでつり上げられる、メガネ＝サスペンダーをのばしてパチンと飛ぶ、パーマ＝バスケのダンク（ボールは下の相手に当たる）、AIマスター＝瞬間移動（方向を入れた向きへ）、すしペロ＝足のロケットで上昇（左右で動ける）、ノギ＝飛行機に乗ってななめ上へ飛ぶ（下で高さを下げられる）。ほかのキャラはふつうの復帰ジャンプ。</li>
-    <li>ストックが残り1つのときの必殺技は特別版（1試合1回）。パーマ＝ストック＋1、ギャンブラー＝「助けに来たぞ！！！お前は1人じゃねぇ！！！」で3人スロット確定当たり、すしペロ＝ターンテーブル（皿が落ちると即死、落ちなければ全員のダメージをシャッフル。3%の確率でパーマとギャンブラーが落ちる皿を拾ってくれるが、そのときは全員即死。全員いなくなったら引き分け）、ミスター映画館＝全員停止で真っ暗になり「NO MORE 映画泥棒」のカットイン、暗闇の斬撃のあと明るくなると全員にダメージ、メガネ＝「いっけー！」でメガネが光り全員を少し眠らせ、そのあとサッカーボールを蹴る＆パワーアップ、AIマスター＝AIに「誰を攻撃すればいい？」と聞き、計算のあと、いちばんダメージが少ない相手のダメージを、いちばん多い人と同じにする。</li>
+    <li>ストックが残り1つのときの必殺技は特別版（1試合1回）。パーマ＝ストック＋1、ギャンブラー＝「助けに来たぞ！！！お前は1人じゃねぇ！！！」で3人スロット確定当たり、すしペロ＝ターンテーブル（皿が落ちると即死、落ちなければ全員のダメージをシャッフル。3%の確率でパーマとギャンブラーが落ちる皿を拾ってくれるが、そのときは全員即死。全員いなくなったら引き分け）、ミスター映画館＝全員停止で真っ暗になり「NO MORE 映画泥棒」のカットイン、暗闇の斬撃のあと明るくなると全員にダメージ、メガネ＝「いっけー！」でメガネが光り全員を少し眠らせ、そのあとサッカーボールを蹴る＆パワーアップ、AIマスター＝AIに「誰を攻撃すればいい？」と聞き、計算のあと、いちばんダメージが少ない相手のダメージを、いちばん多い人と同じにする。ボス＝とても大きなリグナムバイタを投げる。</li>
     <li>対戦中は画面右上の「一時停止」ボタン、またはEsc／Pキーで一時停止できる（オンライン対戦のときは使えない）。</li>
     <li>最大6人まで。3P からは CPU が入る（オンラインでは空いた席が CPU になる）。</li>
     <li>オンライン対戦では、部屋に入った全員が「準備OK」を押すと試合が始まる（もう一度押すと取り消せる）。</li>
@@ -215,7 +215,7 @@ kbd{display:inline-block;min-width:26px;padding:1px 6px;border-radius:6px;backgr
     <li><b>パーマ</b>：パンチ／ボウリングの球を転がす／必殺技は女の子を呼んで体力（％）を回復し、そのあとしばらくダメージアップ。</li>
     <li><b>ノギ</b>：パンチ／名刺を投げる／必殺技は頭痛のあと「F」に変身し、高速で全員を撃ちぬく（最後の1発は大ダメージ）。</li>
     <li><b>ノザキ</b>：鉄パイプでなぐる／拳銃を撃つ／必殺技はキャラの「ドラム」を呼び、ドラムが緑のバンで画面のはしからはしまで突っ込んで全員をはねる。</li>
-    <li><b>スーツ</b>：刀／斬撃／必殺技は「あなたは落単です」のカットインのあと、画面を切りさく居合い（その間は全員停止）。<b>ボス</b>：ノコギリ／木材を投げる（ベニヤ・角材・丸太でダメージがちがう）／必殺技は「オレ」で若返りパワーアップ（たまに「私からなにも」で何も起こらない）。<b>アクト</b>：はんだごて（たまに火傷）／マーカーを置き、5つで外側のマーカーを結んだ回路になって、囲んだ内側が爆発／必殺技は白目で時間停止（回路が爆発するまで）。<b>ヤニ</b>：タバコ／マイコンカーが少し追いかけて爆発／必殺技は「php」でハッキング（背景もハッキング画面になり、全員に30%）。<b>タスク</b>：木を植えて育てる／さつまいもを投げる（転がって止まると焼き芋になり、拾った人は70%で20%回復、30%で毒）／必殺技はイエローカード（2枚で退場）。<b>サツマイモ</b>：おいもを投げる／必殺技は地面をゆらす。<b>ドラム</b>：音の波／必殺技は緑のバンに乗って突っ込む。</li></ul></div>
+    <li><b>スーツ</b>：刀／斬撃／必殺技は「あなたは落単です」のカットインのあと、画面を切りさく居合い（その間は全員停止）。<b>ボス</b>：ノコギリ／木材を投げる（ベニヤ・角材・丸太でダメージがちがう）／必殺技は「オレ」で若返りパワーアップ（たまに「私からなにも」で何も起こらない）。パワーアップ中は大きな丸太を投げる。最後のストックの必殺技は、とても大きなリグナムバイタを投げる。<b>アクト</b>：はんだごて（たまに火傷）／マーカーを置き、5つで外側のマーカーを結んだ回路になって、囲んだ内側が爆発／必殺技は白目で時間停止（回路が爆発するまで。このときの回路はダメージとふっとばしが強くなる）。<b>ヤニ</b>：タバコ／マイコンカーが少し追いかけて爆発／必殺技は「php」でハッキング（背景もハッキング画面になり、全員に30%）。<b>タスク</b>：木を植えて育てる／さつまいもを投げる（転がって止まると焼き芋になり、拾った人は70%で20%回復、30%で毒）／必殺技はイエローカード（2枚で退場。3回目の必殺技のとき、だれもイエローカードを持っていなければ「真面目でえらいな！収穫祭を開催しよう！」でさつまいもをたくさん投げる）。<b>サツマイモ</b>：おいもを投げる／必殺技は地面をゆらす。<b>ドラム</b>：音の波／必殺技は緑のバンに乗って突っ込む。</li></ul></div>
 </section>
 
 <script src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js"></script>
@@ -334,7 +334,8 @@ function proj(f,k,o={}){
  Object.assign(p,o);P.push(p);return p}
 function shoot(f){
  const k=f.buff&&f.buff.k==='kick'?'ball':f.def.proj;f.cd=['rock','bag','imo','saw','cup','car','bowl','wood','mbit','imo2'].includes(k)?50:k==='mark'?22:38;f.mv=SHOT;f.mk='shot';f.mt=0;f.hl=[];
- if(k==='wood'){const r=Math.random(),wt=r<.5?0:r<.85?1:2;proj(f,k,wt===0?{wt,dmg:6,base:3,gr:.06,vx:f.face*9,vy:-3.5,r:12}:wt===1?{wt,dmg:10,base:5,gr:.1}:{wt,dmg:16,base:7,gr:.15,vx:f.face*6.5,vy:-4.5,r:17})}
+ if(k==='wood'&&f.buff&&f.buff.k==='young'){proj(f,k,{wt:3,dmg:18,base:8,gr:.16,vx:f.face*7,vy:-4.5,r:24})}
+ else if(k==='wood'){const r=Math.random(),wt=r<.5?0:r<.85?1:2;proj(f,k,wt===0?{wt,dmg:6,base:3,gr:.06,vx:f.face*9,vy:-3.5,r:12}:wt===1?{wt,dmg:10,base:5,gr:.1}:{wt,dmg:16,base:7,gr:.15,vx:f.face*6.5,vy:-4.5,r:17})}
  else if(k==='mark')placeMark(f);
  else if(k==='pop'){for(const vy of[-3,-1,1])proj(f,k,{vy,vx:f.face*(7+Math.random())})}
  else if(k==='glasses'&&Math.random()<.15){proj(f,k,{gold:true,dmg:18,base:7,gr:.16});spark(f.x,f.y-f.def.size*2,'#ffd23f',12,3)}
@@ -485,10 +486,10 @@ function circPoly(pts){if(Math.abs(polyArea(pts))>=2500)return pts;const xs=pts.
 function placeMark(f){const mine=P.filter(p=>p.k==='mark'&&p.o===f&&p.life>0);const p=proj(f,'mark',{x:f.x+f.face*18,y:f.y-4,idx:mine.length+1});sfx(900,.08,'square',.04);
  if(mine.length+1>=5){const pts=[...mine,p].map(q=>[Math.round(q.x),Math.round(q.y)]);for(const q of mine)q.life=0;p.life=0;circuit(f,pts)}}
 function hull(pts){const q=pts.map(p=>[p[0],p[1]]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]);if(q.length<3)return q;const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]),lo=[],up=[];for(const p of q){while(lo.length>=2&&cr(lo[lo.length-2],lo[lo.length-1],p)<=0)lo.pop();lo.push(p)}for(let i=q.length-1;i>=0;i--){const p=q[i];while(up.length>=2&&cr(up[up.length-2],up[up.length-1],p)<=0)up.pop();up.push(p)}up.pop();lo.pop();const h=lo.concat(up);return h.length>=2?h:q}
-function circuit(f,pts0){const pts=hull(pts0);ov({k:'circ',t:62,n:f.n,a:pts.map(q=>q.join(',')).join(';')});sfx(600,.3,'square',.05);
- task(32,()=>{const poly=circPoly(pts);for(const t of others(f)){if(t.dead||t.out)continue;if(inPoly(t.x,t.y-t.def.size,poly)||inPoly(t.x,t.y-4,poly))blast(t,f,{dmg:24,base:9,gr:.15,ang:70})}
+function circuit(f,pts0){const pts=hull(pts0),bst=!!(S.tstop&&S.tstop.n===f.n);ov({k:'circ',t:62,n:f.n,a:pts.map(q=>q.join(',')).join(';')});sfx(600,.3,'square',.05);
+ task(32,()=>{const poly=circPoly(pts);for(const t of others(f)){if(t.dead||t.out)continue;if(inPoly(t.x,t.y-t.def.size,poly)||inPoly(t.x,t.y-4,poly))blast(t,f,bst?{dmg:36,base:13,gr:.2,ang:70}:{dmg:24,base:9,gr:.15,ang:70})}
   const xs=poly.map(q=>q[0]),ys=poly.map(q=>q[1]);for(let i=0;i<16;i++){for(let k=0;k<20;k++){const x=Math.min(...xs)+Math.random()*(Math.max(...xs)-Math.min(...xs)),y=Math.min(...ys)+Math.random()*(Math.max(...ys)-Math.min(...ys));if(inPoly(x,y,poly)){spark(x,y,i%2?'#ffd36b':'#ff5a2a',12,6);break}}}
-  S.shake=16;sfx(80,.7,'sawtooth',.1);ov({k:'flash',t:8});if(S.tstop&&S.tstop.n===f.n)endTstop()})}
+  S.shake=bst?24:16;sfx(80,.7,'sawtooth',.1);ov({k:'flash',t:8});if(S.tstop&&S.tstop.n===f.n)endTstop()})}
 function endTstop(){S.tstop=null;S.ov=S.ov.filter(o=>o.k!=='tst');sfx(400,.3,'triangle',.05)}
 function mbitStep(p){p.life--;let t=null,bd=1e9;for(const q of others(p.o)){if(q.dead||q.out)continue;const d=Math.hypot(q.x-p.x,q.y-q.def.size-p.y);if(d<bd){bd=d;t=q}}
  if(t&&Math.random()<.6){const want=Math.atan2(t.y-t.def.size-p.y,t.x-p.x);let d=want-p.ang;while(d>Math.PI)d-=6.283;while(d<-Math.PI)d+=6.283;p.ang+=Math.max(-.035,Math.min(.035,d))*(.5+Math.random())}
@@ -558,7 +559,7 @@ function carAt(t,dir){const u=Math.min(1,Math.max(0,(120-t)/120));let x,y,a=0;
  else{const v=(u-.65)/.35,x0=dir>0?W/2+160:W/2-160;x=x0+dir*Math.sin(v*1.57)*120;y=STAGE.y-22+(1-Math.cos(v*1.57))*260;a=v*1.57*dir}
  return{x,y,a}}
 const TOOLD={};
-const LASTSUP={hinari:'stockup',atsushi:'help',yukiya:'tt',check:'theater',masuda:'sleep',udegumi:'aiq'};
+const LASTSUP={boss:'oreL',hinari:'stockup',atsushi:'help',yukiya:'tt',check:'theater',masuda:'sleep',udegumi:'aiq'};
 const STAFF=[{human:true,size:25,col:'#7a1f2e',dark:'#5a1420',p:{top:'#7a1f2e',pants:'#1f1f24',shoes:'#2a2a2e',skin:'#f2cfa8',hair:'short',hc:'#2a1d14',style:'suit',shirt:'#f6f6f6',tie:'#d8a020',mouth:'smile'}},{human:true,size:25,col:'#d8343a',dark:'#9a2026',p:{top:'#d8343a',collar:'#b52a2f',trim:'#ffffff',pants:'#1f1f24',shoes:'#2a2a2e',skin:'#f2cfa8',hair:'fluffy',hc:'#5a3a22',style:'polo',short:true,mouth:'open',blush:true}}];
 function staffPos(i,t0){const ph=i?2.4:0,a=t0*.028*(i?1.25:1)+ph;return{x:STAGE.x+STAGE.w*(.5+.44*Math.sin(a)),y:STAGE.y-Math.abs(Math.sin(t0*.1+ph))*110,face:Math.cos(a)>=0?1:-1}}
 function emiPos(t0,pk,x0){const c=STAGE.x+STAGE.w/2,A=STAGE.w/2-50,ph=Math.asin(Math.max(-1,Math.min(1,(pk-c)/A)));
@@ -582,10 +583,14 @@ function superMove(f){
  if(k==='stockup'){ov({k:'girl',t:130,n,b:1});task(50,()=>{f.stocks++;for(let i=0;i<24;i++)PT.push({x:f.x+(Math.random()-.5)*50,y:f.y-f.def.size*2,vx:(Math.random()-.5)*3,vy:-1.5-Math.random()*2.5,l:50,c:Math.random()<.5?'#ff7ab8':'#ffd23f',r:5});sfx(990,.5,'triangle',.07);sfx(1320,.5,'triangle',.05)});return}
  if(k==='help'){ov({k:'help',t:110,n});S.freeze=110+108;sfx(520,.4,'square',.06);task(110,()=>{ov({k:'slot3',t:150,n,a:'777',b:1});sfx(700,.3,'square',.05)});
   task(110+108,()=>{ov({k:'flash',t:12});for(const t of others(f))blast(t,f,{dmg:42,base:10,gr:.19,ang:55});spark(f.x,f.y-f.def.size,'#ffd23f',50,8);S.shake=18;sfx(880,.7,'triangle',.08)});return}
- if(k==='ore'){if(Math.random()<.3){ov({k:'txt',t:80,a:'私からなにも',b:'#b8bcc6'});sfx(180,.4,'sine',.04)}else{ov({k:'txt',t:45,a:'オレ',b:'#ffd23f'});sfx(150,.3,'square',.05);task(40,()=>{f.buff={k:'young',t:600};ov({k:'txt',t:55,a:'若返りパワーアップ！',b:'#7fe08a'});spark(f.x,f.y-f.def.size*1.5,'#ffd23f',30,6);sfx(990,.4,'triangle',.06)})}return}
+ if(k==='oreL'){ov({k:'txt',t:45,a:'オレの秘蔵の木材…',b:'#ffd23f'});sfx(150,.3,'square',.05);
+  task(45,()=>{if(f.dead||f.out)return;ov({k:'txt',t:60,a:'リグナムバイタ！',b:'#c9d46a'});proj(f,'wood',{wt:4,x:f.x+f.face*40,y:f.y-f.def.size*2.2,dmg:35,base:12,gr:.22,ang:40,vx:f.face*6,vy:-6,g:.28,r:46,life:150});S.shake=10;sfx(60,.6,'sawtooth',.1)});return}
+ if(k==='ore'){if(Math.random()<.3){ov({k:'txt',t:80,a:'私からなにも',b:'#b8bcc6'});sfx(180,.4,'sine',.04)}else{ov({k:'txt',t:45,a:'オレ',b:'#ffd23f'});sfx(150,.3,'square',.05);task(40,()=>{if(!(f.buff&&f.buff.perm))f.buff={k:'young',t:600};ov({k:'txt',t:55,a:'若返りパワーアップ！',b:'#7fe08a'});spark(f.x,f.y-f.def.size*1.5,'#ffd23f',30,6);sfx(990,.4,'triangle',.06)})}return}
  if(k==='tstop'){S.tstop={n,t:600};S.ov=S.ov.filter(o=>o.k!=='tst');ov({k:'tst',t:600,n});ov({k:'txt',t:50,a:'時間停止！',b:'#d6e4ff'});sfx(200,.8,'sine',.07);return}
  if(k==='php'){ov({k:'hack',t:120,n});for(let j=0;j<10;j++)task(6+j*8,()=>sfx(900+((j*137)%600),.04,'square',.03));task(92,()=>{ov({k:'flash',t:6});for(const t of others(f))blast(t,f,{dmg:30,base:7,gr:.13,ang:60});S.shake=10;sfx(70,.5,'sawtooth',.08)});return}
- if(k==='card'){ov({k:'txt',t:40,a:'ピーッ！',b:'#ffffff'});sfx(2400,.4,'square',.05);
+ if(k==='card'&&(f.supN=(f.supN||0)+1)===3&&others(f).every(t=>!(t.cards>0))){ov({k:'txt',t:55,a:'真面目でえらいな！',b:'#ffe066'});sfx(520,.3,'triangle',.06);task(50,()=>{ov({k:'txt',t:80,a:'収穫祭を開催しよう！',b:'#d98aff'});sfx(780,.3,'triangle',.05)});
+  for(let j=0;j<18;j++)task(58+j*5,()=>{if(f.dead||f.out)return;const dir=j%2?1:-1;proj(f,'imo2',{x:f.x+dir*14,y:f.y-f.def.size*1.4,vx:dir*(2.5+Math.random()*6.5),vy:-6-Math.random()*5});if(j%3===0)sfx(300+Math.random()*200,.08,'square',.04)});return}
+ else if(k==='card'){ov({k:'txt',t:40,a:'ピーッ！',b:'#ffffff'});sfx(2400,.4,'square',.05);
   task(30,()=>{let any=false;for(const t of others(f)){if(t.dead||t.out)continue;if(Math.random()<.5){any=true;t.cards=(t.cards||0)+1;const red=t.cards>=2;ov({k:'ycard',t:80,n:t.n,a:red?2:1});sfx(red?300:1800,.2,'square',.05);
     if(red)task(50,()=>{if(t.out)return;t.cards=0;ov({k:'txt',t:70,a:t.def.name+' 退場！',b:'#ff3b3b'});t.inv=0;t.dead=0;if(S.mode!=='solo')t.stocks=1;ko(t)})}}
    if(!any)ov({k:'txt',t:50,a:'ノーファウル',b:'#c9ced6'})});return}
@@ -1048,9 +1053,10 @@ function drawP(only){
   if(p.k==='cup'){cx.rotate(p.rot*.7);cx.fillStyle='#f7f3ea';cx.strokeStyle='#cfc6b2';cx.lineWidth=1.5;cx.beginPath();cx.moveTo(-9,-11);cx.lineTo(9,-11);cx.lineTo(6,11);cx.lineTo(-6,11);cx.closePath();cx.fill();cx.stroke();cx.beginPath();cx.ellipse(0,-11,9,2.5,0,0,6.283);cx.stroke()}
   if(p.k==='card'){cx.rotate(p.rot*1.4);blob(cx,()=>cx.rect(-9,-6,18,12),'#ffffff',1.2);cx.fillStyle='#3a5fa8';cx.fillRect(-7,-3,8,2);cx.fillStyle='#9aa0ad';cx.fillRect(-7,1,12,1.5)}
   if(p.k==='beat'){cx.scale(p.vx<0?-1:1,1);cx.lineCap='round';for(const[k,col]of[[1,'#ffb26b'],[.68,'#ffffff'],[.4,'#ffb26b']]){cx.strokeStyle=col;cx.lineWidth=4;cx.beginPath();cx.arc(-p.r*.6,0,p.r*k,-1,1);cx.stroke()}cx.fillStyle='#fff';cx.font='800 16px sans-serif';cx.textAlign='center';cx.fillText('♪',-p.r*.6,6)}
-  if(p.k==='wood'){const nm=['ベニヤ','角材','丸太'][p.wt|0];cx.save();cx.font='800 11px "M PLUS Rounded 1c",sans-serif';cx.textAlign='center';cx.lineWidth=3;cx.strokeStyle='#1b1426';cx.fillStyle='#fff3c4';cx.strokeText(nm,0,-22);cx.fillText(nm,0,-22);cx.restore();cx.rotate(p.rot*.6);
+  if(p.k==='wood'){const nm=['ベニヤ','角材','丸太','大きな丸太','リグナムバイタ'][p.wt|0],wsc=[1,1,1,1.75,3.4][p.wt|0]||1;cx.save();cx.font='800 11px "M PLUS Rounded 1c",sans-serif';cx.textAlign='center';cx.lineWidth=3;cx.strokeStyle='#1b1426';cx.fillStyle='#fff3c4';cx.strokeText(nm,0,-22*wsc);cx.fillText(nm,0,-22*wsc);cx.restore();cx.rotate(p.rot*.6/Math.sqrt(wsc));cx.scale(wsc,wsc);
    if((p.wt|0)===0){blob(cx,()=>cx.rect(-18,-3,36,6),'#e9cf98',1.2);cx.strokeStyle='#c9a86a';cx.lineWidth=.8;cx.beginPath();cx.moveTo(-14,0);cx.lineTo(14,0);cx.stroke()}
    else if((p.wt|0)===1){blob(cx,()=>cx.rect(-21,-6,42,12),'#c08a4e',1.4);cx.fillStyle='#e0b27a';cx.fillRect(15,-5,5,10);cx.strokeStyle='#9a6a38';cx.lineWidth=.8;for(const y of[-2,2]){cx.beginPath();cx.moveTo(-18,y);cx.lineTo(12,y);cx.stroke()}}
+   else if((p.wt|0)===4){blob(cx,()=>cx.roundRect(-24,-10,40,20,8),'#4a4228',1.2);cx.strokeStyle='#2f2a18';cx.lineWidth=.8;for(const y of[-5,-1,3,6]){cx.beginPath();cx.moveTo(-21,y);cx.lineTo(10,y+.6);cx.stroke()}blob(cx,()=>cx.ellipse(16,0,7,10,0,0,6.283),'#8a8a3e',1);cx.strokeStyle='#5e6228';cx.lineWidth=.7;for(const r of[6,4,2]){cx.beginPath();cx.ellipse(16,0,r*.7,r,0,0,6.283);cx.stroke()}cx.fillStyle='#b8c24a55';cx.fillRect(-22,-8,30,3)}
    else{blob(cx,()=>cx.roundRect(-24,-10,40,20,8),'#8a5a32',1.6);cx.strokeStyle='#6a4022';cx.lineWidth=1;for(const y of[-4,3]){cx.beginPath();cx.moveTo(-20,y);cx.lineTo(10,y+1);cx.stroke()}blob(cx,()=>cx.ellipse(16,0,7,10,0,0,6.283),'#e8c48c',1.4);cx.strokeStyle='#b88a52';cx.lineWidth=1;cx.beginPath();cx.ellipse(16,0,4,6,0,0,6.283);cx.stroke();cx.beginPath();cx.ellipse(16,0,1.6,2.4,0,0,6.283);cx.stroke()}}
   else if(p.k==='mark'){cx.strokeStyle='#3a3a40';cx.lineWidth=2;cx.beginPath();cx.moveTo(0,4);cx.lineTo(0,-16);cx.stroke();blob(cx,()=>cx.arc(0,-20,7,0,6.283),'#e8402e',1.4);cx.fillStyle='#ffffff';cx.font='800 9px "M PLUS Rounded 1c",sans-serif';cx.textAlign='center';cx.fillText(String(p.idx||''),0,-17);cx.fillStyle='#ffd23f88';ell(cx,0,4,7,2.5)}
   else if(p.k==='mbit'){const a=p.ang||0;cx.rotate(a);if(Math.cos(a)<0)cx.scale(1,-1);cx.fillStyle='#1b1b1f';ell(cx,-8,8,5,5);ell(cx,8,8,5,5);cx.fillStyle='#888';ell(cx,-8,8,2,2);ell(cx,8,8,2,2);blob(cx,()=>cx.roundRect(-14,-6,28,13,2),'#1f6b3a',1.3);
@@ -1104,7 +1110,7 @@ function drawOv(w){
   if(o.k==='dark'){cx.fillStyle='rgba(10,6,20,'+Math.min(.78,o.t/25)+')';cx.fillRect(0,0,W,H)}
   else if(o.k==='flash'){cx.fillStyle='rgba(255,255,255,'+Math.min(1,o.t/12)+')';cx.fillRect(0,0,W,H)}
   else if(o.k==='cut'){const u=1-o.t/55;cx.save();cx.globalAlpha=Math.min(1,o.t/10,u*6);cx.fillStyle=COLS[(o.n-1+6)%6];cx.fillRect(0,28,W,58);cx.fillStyle='#1b1426';cx.fillRect(0,86,W,5);cx.restore();cx.save();cx.globalAlpha=Math.min(1,o.t/10,u*6);bigAt(String(o.a)+(o.b==1?' 最後の必殺技！！':' の必殺技！'),o.b==1?'#ffd23f':'#fff8f2',34,70+0*u);cx.restore()}
-  else if(o.k==='txt'){const sc=Math.min(1.5,1+Math.max(0,o.t-60)/40),c=/^#[0-9a-f]{6}$/i.test(o.b)?o.b:'#ffffff';bigAt(String(o.a),c,Math.round(84*sc),H/2-10)}
+  else if(o.k==='txt'){const sc=Math.min(1.5,1+Math.max(0,o.t-60)/40),c=/^#[0-9a-f]{6}$/i.test(o.b)?o.b:'#ffffff';const tx=String(o.a);bigAt(tx,c,Math.min(Math.round(84*sc),Math.floor((W-60)/Math.max(1,[...tx].length))),H/2-10)}
   else if(o.k==='theater'){const t0=175-o.t;let dk=t0<18?t0/18:t0<126?1:Math.max(0,1-(t0-126)/40);cx.save();cx.globalAlpha=dk;cx.fillStyle='#000';cx.fillRect(0,0,W,H);cx.globalAlpha=1;
    if(t0>=24&&t0<72){const fl=(t0>>1)%7===0?.6:1,sc=t0<30?1.4-(t0-24)*.067:1;cx.globalAlpha=fl;cx.fillStyle='#1a0000';cx.fillRect(0,H/2-90,W,180);cx.strokeStyle='#ff2b2b';cx.lineWidth=3;cx.strokeRect(-4,H/2-90,W+8,180);
     cx.fillStyle='#ffffff22';for(let x=10;x<W;x+=34){cx.fillRect(x,H/2-84,16,10);cx.fillRect(x,H/2+74,16,10)}
