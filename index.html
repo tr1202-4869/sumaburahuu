@@ -80,7 +80,7 @@ button:focus-visible{outline:3px solid var(--y);outline-offset:2px}
 <main class="band" style="padding-top:14px">
 <div class="cab"><div class="scr titleon">
 <canvas id="cv" width="960" height="540" aria-label="ゲーム画面"></canvas><div id="selbar" aria-hidden="true"><canvas class="mir" width="480" height="270"></canvas><div class="sc l"><div class="pr"><button type="button" class="ar" data-d="-1" aria-label="前のキャラ">◀</button><img alt="" hidden><canvas width="160" height="160" hidden></canvas><button type="button" class="ar" data-d="1" aria-label="次のキャラ">▶</button></div><b></b></div><div class="sc r"><div class="pr"><button type="button" class="ar" data-d="-1" aria-label="前のキャラ">◀</button><img alt="" hidden><canvas width="160" height="160" hidden></canvas><button type="button" class="ar" data-d="1" aria-label="次のキャラ">▶</button></div><b></b></div></div><style>#fx{position:absolute;left:0;top:0;width:100%;height:56.25%;pointer-events:none;z-index:2;overflow:hidden}#fx img{position:absolute;display:none;object-fit:cover;box-sizing:border-box;transform-origin:50% 50%}</style>
-<button class="mute" id="mute" type="button">音：ON</button><button class="mute" id="pz" type="button" style="right:96px" hidden>一時停止</button><button class="mute" id="fs" type="button" style="right:auto;left:10px" hidden>全画面</button><span id="soloui" hidden><button class="mute" id="rst0" type="button" style="right:auto;left:50%;transform:translateX(-110%)">ダメージを0に</button><button class="mute" id="soloq" type="button" style="right:auto;left:50%;transform:translateX(10%)">練習をやめる</button></span>
+<button class="mute" id="mute" type="button">音：ON</button><button class="mute" id="pz" type="button" style="right:96px" hidden>一時停止</button><button class="mute" id="fs" type="button" style="right:auto;left:10px" hidden>全画面</button><span id="soloui" hidden><button class="mute" id="rst0" type="button" style="right:auto;left:10px;top:54px">ダメージを0に</button><button class="mute" id="soloq" type="button" style="right:auto;left:10px;top:98px">練習をやめる</button><button class="mute" id="soloL" type="button" style="right:10px;top:54px">最後の必殺：OFF</button></span>
 <style>
 .scr{container-type:inline-size}
 #title{position:absolute;top:0;left:0;right:0;aspect-ratio:16/9;z-index:6;overflow:hidden;cursor:pointer;color:#fff;
@@ -108,7 +108,7 @@ button:focus-visible{outline:3px solid var(--y);outline-offset:2px}
 <div class="over" id="menu">
   <div class="row" id="rdyw"><button class="go sm" id="nready" type="button" style="background:#3aa65a;box-shadow:0 4px 0 #1f6b37" hidden>準備OK</button></div>
   <button class="go" id="start2" type="button" style="font-size:clamp(20px,3.2vw,36px);padding:10px 40px">バトル開始！</button>
-  <p id="ver" style="margin:-4px 0 0;font-size:12px;opacity:.7">更新：12/14 21:30版</p>
+  <p id="ver" style="margin:-4px 0 0;font-size:12px;opacity:.7">更新：12/14 21:45版</p>
   <div class="row seg" id="mode"><span class="lbl">あそびかた</span><button type="button" data-v="cpu" aria-pressed="true">CPUと対戦</button><button type="button" data-v="2p" aria-pressed="false">2人で対戦</button><button type="button" data-v="solo" aria-pressed="false">ひとりで練習</button><button type="button" data-v="net" aria-pressed="false">オンライン対戦</button></div>
   <div class="row" id="net" hidden>
     <span class="lbl">別のパソコンとインターネットで直接つないで対戦</span>
@@ -196,9 +196,9 @@ kbd{display:inline-block;min-width:26px;padding:1px 6px;border-radius:6px;backgr
   <div><h2>ルールとコツ</h2><ul>
     <li>攻撃が当たると％がたまり、たまるほど遠くへふっとぶ。画面の外まで飛ばされるとストックが1つ減る。</li>
     <li>ステージは「ふつう」「すこしひろい」「ひろい」「とてもひろい」から選べる。「うかぶ台」を「なし」にすると、地面だけのステージになる（オンラインではホストの設定になる）。とてもひろいは画面が少し引いて、足場も多い。オンラインではホストが選んだステージになる。</li>
-    <li>「ひとりで練習」は練習あいてと1対1。ストックは減らず、必殺技は5秒で回復する。あいての動きは「動かない」「ジャンプだけ」「CPUとして動く」から選べる。Rキーか画面上の「ダメージを0に」でダメージをリセット、「練習をやめる」でメニューへもどる。</li>
+    <li>「ひとりで練習」は練習あいてと1対1。ストックは減らず、必殺技は5秒で回復する。画面上の「最後の必殺：ON」にすると、必殺技がそのキャラの最後のストック用の特別版になる（何回でも使える）。あいての動きは「動かない」「ジャンプだけ」「CPUとして動く」から選べる。Rキーか画面上の「ダメージを0に」でダメージをリセット、「練習をやめる」でメニューへもどる。</li>
     <li>復帰技（上＋B技）はキャラごとにちがう。ギャンブラー＝ヨーヨーを投げて引っぱり上がる、ミスター映画館＝ワイヤーでつり上げられる、メガネ＝サスペンダーをのばしてパチンと飛ぶ、パーマ＝バスケのダンク（ボールは下の相手に当たる）、AIマスター＝瞬間移動（方向を入れた向きへ）、すしペロ＝足のロケットで上昇（左右で動ける）、ノギ＝飛行機に乗ってななめ上へ飛ぶ（下で高さを下げられる）。ほかのキャラはふつうの復帰ジャンプ。</li>
-    <li>ストックが残り1つのときの必殺技は特別版（1試合1回）。パーマ＝ストック＋1、ギャンブラー＝「助けに来たぞ！！！お前は1人じゃねぇ！！！」で3人スロット確定当たり、すしペロ＝ターンテーブル（皿が落ちると即死、落ちなければ全員のダメージをシャッフル。3%の確率でパーマとギャンブラーが落ちる皿を拾ってくれるが、そのときは全員即死。全員いなくなったらすしペロの勝ち）、ミスター映画館＝全員停止で真っ暗になり「NO MORE 映画泥棒」のカットイン、暗闇の斬撃のあと明るくなると全員にダメージ、メガネ＝「いっけー！」でメガネが光り全員を少し眠らせ、そのあとサッカーボールを蹴る＆パワーアップ、AIマスター＝AIに「誰を攻撃すればいい？」と聞き、計算のあと、いちばんダメージが少ない相手のダメージを、いちばん多い人と同じにする。</li>
+    <li>ストックが残り1つのときの必殺技は特別版（1試合1回）。パーマ＝ストック＋1、ギャンブラー＝「助けに来たぞ！！！お前は1人じゃねぇ！！！」で3人スロット確定当たり、すしペロ＝ターンテーブル（皿が落ちると即死、落ちなければ全員のダメージをシャッフル。3%の確率でパーマとギャンブラーが落ちる皿を拾ってくれるが、そのときは全員即死。全員いなくなったら引き分け）、ミスター映画館＝全員停止で真っ暗になり「NO MORE 映画泥棒」のカットイン、暗闇の斬撃のあと明るくなると全員にダメージ、メガネ＝「いっけー！」でメガネが光り全員を少し眠らせ、そのあとサッカーボールを蹴る＆パワーアップ、AIマスター＝AIに「誰を攻撃すればいい？」と聞き、計算のあと、いちばんダメージが少ない相手のダメージを、いちばん多い人と同じにする。</li>
     <li>対戦中は画面右上の「一時停止」ボタン、またはEsc／Pキーで一時停止できる（オンライン対戦のときは使えない）。</li>
     <li>最大6人まで。3P からは CPU が入る（オンラインでは空いた席が CPU になる）。</li>
     <li>オンライン対戦では、部屋に入った全員が「準備OK」を押すと試合が始まる（もう一度押すと取り消せる）。</li>
@@ -577,7 +577,7 @@ function fxSync(){for(const id in FXI)FXI[id].style.display='none';if(S.ov.some(
 const HIMG=id=>null;
 function superMove(f){
  const d=f.def,n=f.n;let k=d.sup;S.shake=6;sfx(660,.3,'sawtooth',.05);
- const last=f.stocks===1&&S.mode!=='solo'&&!f.lastUsed&&LASTSUP[f.key];if(last){f.lastUsed=true;k=LASTSUP[f.key]}
+ const last=(S.mode==='solo'?S.soloLast&&!f.dummy:f.stocks===1&&!f.lastUsed)&&LASTSUP[f.key];if(last){if(S.mode!=='solo')f.lastUsed=true;k=LASTSUP[f.key]}
  ov({k:'cut',t:55,n,a:d.name,b:last?1:0});
  if(k==='stockup'){ov({k:'girl',t:130,n,b:1});task(50,()=>{f.stocks++;for(let i=0;i<24;i++)PT.push({x:f.x+(Math.random()-.5)*50,y:f.y-f.def.size*2,vx:(Math.random()-.5)*3,vy:-1.5-Math.random()*2.5,l:50,c:Math.random()<.5?'#ff7ab8':'#ffd23f',r:5});sfx(990,.5,'triangle',.07);sfx(1320,.5,'triangle',.05)});return}
  if(k==='help'){ov({k:'help',t:110,n});S.freeze=110+108;sfx(520,.4,'square',.06);task(110,()=>{ov({k:'slot3',t:150,n,a:'777',b:1});sfx(700,.3,'square',.05)});
@@ -1291,10 +1291,11 @@ function begin(){
  P=[];PT=[];S.ov=[];S.tasks=[];S.toast=null;S.ttWin=null;$('again').hidden=false;
  S.ph='count';S.cd=180;S.end=0;S.go=0;S.stop=0;S.freeze=0;S.tstop=null;for(const id of['menu','res','pause'])$(id).hidden=true;$('soloui').hidden=!(S.mode==='solo'&&!net);$('pz').hidden=!!net;$('pz').textContent='一時停止';cv.scrollIntoView({block:'nearest'})}
 function finish(){
- $('pz').hidden=true;S.ph='over';const w=F.find(f=>!f.out)||(S.ttWin&&F.includes(S.ttWin)?S.ttWin:F.find(f=>f.key==='yukiya'));
+ $('pz').hidden=true;S.ph='over';const w=F.find(f=>!f.out);
  $('win').textContent=w?tagOf(w)+'（'+w.def.name+'）の勝ち！':'引き分け！';
  $('resd').textContent=F.map(f=>tagOf(f)+'：撃墜 '+f.kos).join('　');$('res').hidden=false;sfx(660,.5,'triangle',.06)}
 function resetDmg(){for(const f of F){f.dmg=0;f.flash=6}sfx(880,.12,'triangle',.05)}
+$('soloL').onclick=()=>{S.soloLast=!S.soloLast;const b=$('soloL');b.textContent='最後の必殺：'+(S.soloLast?'ON':'OFF');b.style.background=S.soloLast?'#b347d9':'';cv.focus&&cv.focus()};
 $('rst0').onclick=()=>{if(S.ph==='play'||S.ph==='count')resetDmg();cv.focus&&cv.focus()};
 $('soloq').onclick=()=>toMenu();
 function closeTitle(){$('title').hidden=true;document.querySelector('.scr').classList.remove('titleon');try{audio()}catch(e){}const b=$('mode').querySelector('[aria-pressed=true]');b&&b.focus()}
@@ -1337,7 +1338,7 @@ function applySnap(s){
  if(ph==='count'&&was!=='count'){$('res').hidden=true;if(was==='over')PT=[]}
  if(ph==='count'&&S.cd%60===0&&S.cd>0)sfx(440,.15,'square',.05);
  if(ph==='play'&&was==='count')sfx(880,.3,'square',.06);
- if(ph==='over'&&was!=='over'){const w=F.find(f=>!f.out)||(S.ttWin&&F.includes(S.ttWin)?S.ttWin:F.find(f=>f.key==='yukiya'));
+ if(ph==='over'&&was!=='over'){const w=F.find(f=>!f.out);
   $('win').textContent=w?tagOf(w)+'（'+w.def.name+'）の勝ち！':'引き分け！';$('resd').textContent='ホストが「もう一回」を押すと再戦します';$('again').hidden=true;$('res').hidden=false;sfx(660,.5,'triangle',.06)}}
 function guestTick(){
  S.shake*=.88;updPT();for(const p of P)p.rot+=.25;for(const f of F){f.x+=(f.tx-f.x)*.5;f.y+=(f.ty-f.y)*.5}
