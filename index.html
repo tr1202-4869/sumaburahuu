@@ -108,7 +108,7 @@ button:focus-visible{outline:3px solid var(--y);outline-offset:2px}
 <div class="over" id="menu">
   <div class="row" id="rdyw"><button class="go sm" id="nready" type="button" style="background:#3aa65a;box-shadow:0 4px 0 #1f6b37" hidden>準備OK</button></div>
   <button class="go" id="start2" type="button" style="font-size:clamp(20px,3.2vw,36px);padding:10px 40px">バトル開始！</button>
-  <p id="ver" style="margin:-4px 0 0;font-size:12px;opacity:.7">更新：12/14 21:15版</p>
+  <p id="ver" style="margin:-4px 0 0;font-size:12px;opacity:.7">更新：12/14 21:30版</p>
   <div class="row seg" id="mode"><span class="lbl">あそびかた</span><button type="button" data-v="cpu" aria-pressed="true">CPUと対戦</button><button type="button" data-v="2p" aria-pressed="false">2人で対戦</button><button type="button" data-v="solo" aria-pressed="false">ひとりで練習</button><button type="button" data-v="net" aria-pressed="false">オンライン対戦</button></div>
   <div class="row" id="net" hidden>
     <span class="lbl">別のパソコンとインターネットで直接つないで対戦</span>
@@ -198,7 +198,7 @@ kbd{display:inline-block;min-width:26px;padding:1px 6px;border-radius:6px;backgr
     <li>ステージは「ふつう」「すこしひろい」「ひろい」「とてもひろい」から選べる。「うかぶ台」を「なし」にすると、地面だけのステージになる（オンラインではホストの設定になる）。とてもひろいは画面が少し引いて、足場も多い。オンラインではホストが選んだステージになる。</li>
     <li>「ひとりで練習」は練習あいてと1対1。ストックは減らず、必殺技は5秒で回復する。あいての動きは「動かない」「ジャンプだけ」「CPUとして動く」から選べる。Rキーか画面上の「ダメージを0に」でダメージをリセット、「練習をやめる」でメニューへもどる。</li>
     <li>復帰技（上＋B技）はキャラごとにちがう。ギャンブラー＝ヨーヨーを投げて引っぱり上がる、ミスター映画館＝ワイヤーでつり上げられる、メガネ＝サスペンダーをのばしてパチンと飛ぶ、パーマ＝バスケのダンク（ボールは下の相手に当たる）、AIマスター＝瞬間移動（方向を入れた向きへ）、すしペロ＝足のロケットで上昇（左右で動ける）、ノギ＝飛行機に乗ってななめ上へ飛ぶ（下で高さを下げられる）。ほかのキャラはふつうの復帰ジャンプ。</li>
-    <li>ストックが残り1つのときの必殺技は特別版（1試合1回）。パーマ＝ストック＋1、ギャンブラー＝「助けに来たぞ！！！お前は1人じゃねぇ！！！」で3人スロット確定当たり、すしペロ＝ターンテーブル（皿が落ちると即死、落ちなければ全員のダメージをシャッフル。3%の確率でパーマとギャンブラーが落ちる皿を拾ってくれるが、そのときは全員即死。全員いなくなったらすしペロの勝ち）、ミスター映画館＝全員停止で真っ暗になり「NO MORE 映画泥棒」のカットイン、暗闇の斬撃のあと明るくなると全員にダメージ、メガネ＝「いっけー！」でメガネが光り全員を少し眠らせ、そのあとサッカーボールを蹴る＆パワーアップ、AIマスター＝えみが車で迎えに来て一緒に暴れまわる。</li>
+    <li>ストックが残り1つのときの必殺技は特別版（1試合1回）。パーマ＝ストック＋1、ギャンブラー＝「助けに来たぞ！！！お前は1人じゃねぇ！！！」で3人スロット確定当たり、すしペロ＝ターンテーブル（皿が落ちると即死、落ちなければ全員のダメージをシャッフル。3%の確率でパーマとギャンブラーが落ちる皿を拾ってくれるが、そのときは全員即死。全員いなくなったらすしペロの勝ち）、ミスター映画館＝全員停止で真っ暗になり「NO MORE 映画泥棒」のカットイン、暗闇の斬撃のあと明るくなると全員にダメージ、メガネ＝「いっけー！」でメガネが光り全員を少し眠らせ、そのあとサッカーボールを蹴る＆パワーアップ、AIマスター＝AIに「誰を攻撃すればいい？」と聞き、計算のあと、いちばんダメージが少ない相手のダメージを、いちばん多い人と同じにする。</li>
     <li>対戦中は画面右上の「一時停止」ボタン、またはEsc／Pキーで一時停止できる（オンライン対戦のときは使えない）。</li>
     <li>最大6人まで。3P からは CPU が入る（オンラインでは空いた席が CPU になる）。</li>
     <li>オンライン対戦では、部屋に入った全員が「準備OK」を押すと試合が始まる（もう一度押すと取り消せる）。</li>
@@ -558,7 +558,7 @@ function carAt(t,dir){const u=Math.min(1,Math.max(0,(120-t)/120));let x,y,a=0;
  else{const v=(u-.65)/.35,x0=dir>0?W/2+160:W/2-160;x=x0+dir*Math.sin(v*1.57)*120;y=STAGE.y-22+(1-Math.cos(v*1.57))*260;a=v*1.57*dir}
  return{x,y,a}}
 const TOOLD={};
-const LASTSUP={hinari:'stockup',atsushi:'help',yukiya:'tt',check:'theater',masuda:'sleep',udegumi:'emi'};
+const LASTSUP={hinari:'stockup',atsushi:'help',yukiya:'tt',check:'theater',masuda:'sleep',udegumi:'aiq'};
 const STAFF=[{human:true,size:25,col:'#7a1f2e',dark:'#5a1420',p:{top:'#7a1f2e',pants:'#1f1f24',shoes:'#2a2a2e',skin:'#f2cfa8',hair:'short',hc:'#2a1d14',style:'suit',shirt:'#f6f6f6',tie:'#d8a020',mouth:'smile'}},{human:true,size:25,col:'#d8343a',dark:'#9a2026',p:{top:'#d8343a',collar:'#b52a2f',trim:'#ffffff',pants:'#1f1f24',shoes:'#2a2a2e',skin:'#f2cfa8',hair:'fluffy',hc:'#5a3a22',style:'polo',short:true,mouth:'open',blush:true}}];
 function staffPos(i,t0){const ph=i?2.4:0,a=t0*.028*(i?1.25:1)+ph;return{x:STAGE.x+STAGE.w*(.5+.44*Math.sin(a)),y:STAGE.y-Math.abs(Math.sin(t0*.1+ph))*110,face:Math.cos(a)>=0?1:-1}}
 function emiPos(t0,pk,x0){const c=STAGE.x+STAGE.w/2,A=STAGE.w/2-50,ph=Math.asin(Math.max(-1,Math.min(1,(pk-c)/A)));
@@ -599,6 +599,10 @@ function superMove(f){
  if(k==='emi'){const pk=Math.round(f.x),x0=f.x<W/2?STAGE.x-240:STAGE.x+STAGE.w+240,cd={};ov({k:'emi',t:330,n,a:pk,b:x0});ov({k:'txt',t:50,a:'えみー！迎えに来て！',b:'#ff9ac8'});sfx(440,.3,'square',.05);
   task(55,()=>{f.buff={k:'ride',t2:245};f.mv=null;f.ledge=null;puff(f);ov({k:'txt',t:45,a:'乗って！暴れるよ！',b:'#ff9ac8'});sfx(660,.2,'square',.05)});
   for(let j=56;j<=300;j++)task(j,()=>{const q=emiPos(j,pk,x0);if(f.buff&&f.buff.k==='ride'){f.x=q.x;f.y=STAGE.y;f.py=f.y}if(j<60)return;for(const t of others(f)){if((cd[t.n]||0)>j)continue;if(Math.abs(t.x-q.x)<52&&Math.abs((t.y-t.def.size)-(q.y-24))<56){cd[t.n]=j+25;blast(t,f,{dmg:8,base:6,gr:.09,ang:45});S.shake=6;sfx(180,.12,'square',.06)}}});return}
+ if(k==='aiq'){const L=F.filter(t=>!t.dead&&!t.out),O=L.filter(t=>t!==f);let tg=null;for(const t of O)if(!tg||t.dmg<tg.dmg)tg=t;const mx=Math.max(0,...L.map(t=>t.dmg));
+  ov({k:'aiq',t:210,n,a:tg?tg.n:0,b:Math.round(mx)});S.freeze=180;sfx(520,.2,'square',.05);
+  for(let j=0;j<12;j++)task(45+j*8,()=>sfx(900+Math.random()*700,.05,'square',.03));
+  task(150,()=>{if(tg&&!tg.dead&&!tg.out){tg.dmg=Math.max(tg.dmg,mx);blast(tg,f,{dmg:0,base:4,gr:.03,ang:60});tg.flash=20;spark(tg.x,tg.y-tg.def.size,'#5ef0ff',30,6);S.shake=14;ov({k:'flash',t:8})}sfx(220,.4,'sawtooth',.08);sfx(1320,.3,'square',.06)});return}
  if(k==='tt'){const r0=Math.random(),rescue=r0<.03,fall=!rescue&&r0<.3;ov({k:'tt',t:175,n,a:rescue?2:fall?1:0});if(rescue){task(110,()=>{sfx(880,.15,'square',.06);sfx(1320,.2,'triangle',.06)});task(128,()=>{S.ttWin=f;S.shake=18;ov({k:'flash',t:10});sfx(1600,.3,'square',.08);sfx(150,.5,'sawtooth',.08);for(const t of F){if(t.dead||t.out)continue;t.inv=0;ko(t)}});return}S.freeze=128;sfx(300,.4,'triangle',.05);
   if(fall)task(128,()=>{S.shake=14;sfx(1600,.3,'square',.08);sfx(200,.4,'sawtooth',.08);if(!f.dead&&!f.out){f.inv=0;ko(f)}});
   else task(128,()=>{const L=F.filter(t=>!t.dead&&!t.out),dm=L.map(t=>t.dmg);let p=dm.slice();for(let tries=0;tries<12;tries++){p=dm.slice().sort(()=>Math.random()-.5);if(p.some((v,i)=>v!==dm[i]))break}
@@ -1122,6 +1126,18 @@ function drawOv(w){
     if(i===0){cx.translate(x,183);cx.scale(.62,.62);body(cx,DEFS.atsushi,1,{t:T})}else{if(FXI[i===1?'hf1':'hf2']){}else{cx.fillStyle='#9aa3b5';cx.fillRect(x-30,108,60,60)}}cx.restore();cx.strokeStyle='#ffd23f';cx.lineWidth=3;cx.beginPath();cx.arc(x,138,30,0,6.283);cx.stroke();
     cx.fillStyle='#fff8f2';cx.beginPath();cx.roundRect(x-48,176,96,118,10);cx.fill();if(stop&&FXI['hr'+i]){cx.strokeStyle='#ffd23f';cx.lineWidth=4;cx.stroke()}if(!FXI['hr'+i]){cx.fillStyle=v==='7'?'#e8402e':'#1b1426';cx.font='72px "Dela Gothic One",sans-serif';cx.textAlign='center';cx.fillText(v,x,262)}}
    if(t0>105)bigAt(FXI.hr0?'そろった！全員に大ダメージ！':'3人で大当たり！全員に大ダメージ！','#ffd23f',36,355)}
+  else if(o.k==='aiq'){const t0=210-o.t,al=Math.min(1,t0/8,o.t/8),tg=F[(+o.a||0)-1],nm=tg?tg.def.name:'だれも';cx.save();cx.globalAlpha=al;cx.fillStyle='#070b14e6';cx.fillRect(0,0,W,H);
+   const bx=W/2-300,by=70,bw=600,bh=330;cx.fillStyle='#111a2c';cx.strokeStyle='#5ef0ff';cx.lineWidth=3;cx.beginPath();cx.roundRect(bx,by,bw,bh,18);cx.fill();cx.stroke();
+   cx.fillStyle='#5ef0ff';cx.font='800 18px "M PLUS Rounded 1c",sans-serif';cx.textAlign='left';cx.fillText('🤖 AIアシスタント',bx+22,by+34);
+   const bub=(x,y,w2,txt,me)=>{cx.fillStyle=me?'#2f8fdf':'#2a3550';cx.beginPath();cx.roundRect(x,y,w2,44,14);cx.fill();cx.fillStyle='#fff';cx.font='800 20px "M PLUS Rounded 1c",sans-serif';cx.textAlign='left';cx.fillText(txt,x+16,y+29)};
+   if(t0>6)bub(bx+bw-372,by+56,350,'AIに誰を攻撃すればいい？',1);
+   if(t0>30){const dots='.'.repeat(1+((t0/8|0)%3));bub(bx+22,by+116,t0<125?250:420,t0<125?'計算中'+dots:'答え：'+nm+' を攻撃！',0)}
+   if(t0>30&&t0<125){const pr=Math.min(1,(t0-30)/90);cx.fillStyle='#22304a';cx.fillRect(bx+22,by+180,bw-44,14);cx.fillStyle='#5ef0ff';cx.fillRect(bx+22,by+180,(bw-44)*pr,14);
+    cx.font='14px monospace';cx.fillStyle='#7fa8c8';for(let r=0;r<5;r++){let st='';for(let c=0;c<6;c++)st+=((Math.sin((t0+r*7+c*13)*1.7)*1e4)%1).toFixed(3).replace('-','')+' ';cx.fillText(st,bx+22,by+218+r*18)}
+    cx.textAlign='center';cx.fillStyle='#fff';cx.font='800 16px "M PLUS Rounded 1c",sans-serif';cx.fillText(Math.round(pr*100)+'%',W/2,by+176)}
+   if(t0>=125){cx.textAlign='center';cx.fillStyle='#c9d6e8';cx.font='800 17px "M PLUS Rounded 1c",sans-serif';cx.fillText('いちばんダメージが少ない人を、いちばん多い人と同じにします',W/2,by+200)}
+   if(t0>=150)bigAt(nm+' → '+(+o.b||0)+'%','#ff5a2a',44,by+275);
+   cx.restore()}
   else if(o.k==='tt'){const t0=175-o.t,rs=o.a==2,fall=o.a==1||rs&&t0<108,al=Math.min(1,t0/8,o.t/8);cx.save();cx.globalAlpha=al;cx.fillStyle='#0b0816cc';cx.fillRect(0,0,W,H);
    const cxm=W/2,cy=300,ang=t0<100?t0*t0*.0011:(fall?11+(t0-100)*.22:11+Math.max(0,(130-t0))*.12*(1-(t0-100)/60));
    cx.fillStyle='#00000055';cx.beginPath();cx.ellipse(cxm,cy+70,250,60,0,0,6.283);cx.fill();
@@ -1294,7 +1310,7 @@ $('mute').onclick=()=>{S.snd=!S.snd;$('mute').textContent='音：'+(S.snd?'ON':'
 const BTN=['l','r','u','j','d','a','b','s','x'],TAP=['u','j','a','b','d','x'];
 const r1=v=>Math.round(v*10)/10;
 const PK=['wind','rock','star','wasabi','bag','saw','spark','bit','seed','imo','zan','beat','cup','dart','pop','glasses','ai','car','pk','bowl','card','bullet','bball','hcar','ball','wood','mark','mbit','imo2','tree','heart'];
-const OVK=['dark','flash','cut','txt','slot','jk','car','slash','girl','spot','shot','drumc','rush','boomx','dartb','help','slot3','tt','suitc','staff','emi','theater','circ','ycard','tst','hack','wtxt'];
+const OVK=['dark','flash','cut','txt','slot','jk','car','slash','girl','spot','shot','drumc','rush','boomx','dartb','help','slot3','tt','suitc','staff','emi','theater','circ','ycard','tst','hack','wtxt','aiq'];
 function packSnap(sl){return{t:'s',stg:S.stage,pf:S.plat,ph:S.ph,cd:S.cd,go:S.go,end:S.end,sl,
  f:F.map(f=>[f.key,r1(f.x),r1(f.y),f.face,r1(f.vx+f.kx),r1(f.dmg),f.stocks,f.dead?1:0,f.out?1:0,f.stun>0?1:0,f.brk>0?1:0,f.flash,f.inv,f.shield?1:0,Math.round(f.sh),f.mv?f.mk:'',f.mt,f.ground?1:0,f.kos,f.buff?f.buff.k:'',f.sup?1:0,f.cpu?1:0,f.pcT>0?1:0,f.ledge?1:0,f.rc?[f.rc.k,f.rc.t,r1(f.rc.ax||0),r1(f.rc.ay||0),f.rc.dir]:0,f.slp>0?1:0,f.cards|0,f.burn>0?1:0,f.psn>0?1:0]),
  p:P.slice(0,28).map(p=>[p.k,r1(p.x),r1(p.y),p.vx<0?-1:1,p.o.n,r1(p.r),p.gold?1:0,p.k==='hcar'||p.k==='mbit'?r1(p.ang||0):0,p.tg|0,p.k==='wood'?p.wt|0:p.k==='mark'?p.idx|0:p.k==='tree'?p.age|0:p.k==='imo2'?(p.st||(p.rl?1:0)):0]),
