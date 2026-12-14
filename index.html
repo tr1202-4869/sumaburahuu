@@ -108,7 +108,7 @@ button:focus-visible{outline:3px solid var(--y);outline-offset:2px}
 <div class="over" id="menu">
   <div class="row" id="rdyw"><button class="go sm" id="nready" type="button" style="background:#3aa65a;box-shadow:0 4px 0 #1f6b37" hidden>準備OK</button></div>
   <button class="go" id="start2" type="button" style="font-size:clamp(20px,3.2vw,36px);padding:10px 40px">バトル開始！</button>
-  <p id="ver" style="margin:-4px 0 0;font-size:12px;opacity:.7">更新：12/14 22:35版</p>
+  <p id="ver" style="margin:-4px 0 0;font-size:12px;opacity:.7">更新：12/14 22:55版</p>
   <div class="row seg" id="mode"><span class="lbl">あそびかた</span><button type="button" data-v="cpu" aria-pressed="true">CPUと対戦</button><button type="button" data-v="2p" aria-pressed="false">2人で対戦</button><button type="button" data-v="solo" aria-pressed="false">ひとりで練習</button><button type="button" data-v="net" aria-pressed="false">オンライン対戦</button></div>
   <div class="row" id="net" hidden>
     <span class="lbl">別のパソコンとインターネットで直接つないで対戦</span>
@@ -198,7 +198,7 @@ kbd{display:inline-block;min-width:26px;padding:1px 6px;border-radius:6px;backgr
     <li>ステージは「ふつう」「すこしひろい」「ひろい」「とてもひろい」から選べる。「うかぶ台」を「なし」にすると、地面だけのステージになる（オンラインではホストの設定になる）。とてもひろいは画面が少し引いて、足場も多い。オンラインではホストが選んだステージになる。</li>
     <li>「ひとりで練習」は練習あいてと1対1。ストックは減らず、必殺技は5秒で回復する。画面上の「最後の必殺：ON」にすると、必殺技がそのキャラの最後のストック用の特別版になる（何回でも使える）。あいての動きは「動かない」「ジャンプだけ」「CPUとして動く」から選べる。Rキーか画面上の「ダメージを0に」でダメージをリセット、「練習をやめる」でメニューへもどる。</li>
     <li>復帰技（上＋B技）はキャラごとにちがう。ギャンブラー＝ヨーヨーを投げて引っぱり上がる、ミスター映画館＝ワイヤーでつり上げられる、メガネ＝サスペンダーをのばしてパチンと飛ぶ、パーマ＝バスケのダンク（ボールは下の相手に当たる）、AIマスター＝瞬間移動（方向を入れた向きへ）、すしペロ＝足のロケットで上昇（左右で動ける）、ノギ＝飛行機に乗ってななめ上へ飛ぶ（下で高さを下げられる）。ほかのキャラはふつうの復帰ジャンプ。</li>
-    <li>ストックが残り1つのときの必殺技は特別版（1試合1回）。パーマ＝ストック＋1、ギャンブラー＝「助けに来たぞ！！！お前は1人じゃねぇ！！！」で3人スロット確定当たり、すしペロ＝ターンテーブル（皿が落ちると即死、落ちなければ全員のダメージをシャッフル。3%の確率でパーマとギャンブラーが落ちる皿を拾ってくれるが、そのときは全員即死。全員いなくなったら引き分け）、ミスター映画館＝全員停止で真っ暗になり「NO MORE 映画泥棒」のカットイン、暗闇の斬撃のあと明るくなると全員にダメージ、メガネ＝「いっけー！」でメガネが光り全員を少し眠らせ、そのあとサッカーボールを蹴る＆パワーアップ、AIマスター＝AIに「誰を攻撃すればいい？」と聞き、計算のあと、いちばんダメージが少ない相手のダメージを、いちばん多い人と同じにする。ボス＝ふだんと同じ確率で変身し、変身したらずっと続いてB技がとても大きなリグナムバイタになる。</li>
+    <li>ストックが残り1つのときの必殺技は特別版（1試合1回）。パーマ＝ストック＋1、ギャンブラー＝「助けに来たぞ！！！お前は1人じゃねぇ！！！」で3人スロット確定当たり、すしペロ＝ターンテーブル（皿が落ちると即死、落ちなければ全員のダメージをシャッフル。3%の確率でパーマとギャンブラーが落ちる皿を拾ってくれるが、そのときは全員即死。全員いなくなったら引き分け）、ミスター映画館＝全員停止で真っ暗になり「NO MORE 映画泥棒」のカットイン、暗闇の斬撃のあと明るくなると全員にダメージ、メガネ＝「いっけー！」でメガネが光り全員を少し眠らせ、そのあとサッカーボールを蹴る＆パワーアップ、AIマスター＝AIに「誰を攻撃すればいい？」と聞き、計算のあと、いちばんダメージが少ない相手のダメージを、いちばん多い人と同じにする。ボス＝ふだんと同じ確率で変身し、変身したらずっと続いてB技がとても大きなリグナムバイタになる。タスク＝だれもイエローカードを持っていなければ「真面目でえらいな！収穫祭を開催しよう！」でさつまいもをたくさん投げる（持っている人がいればふつうのイエローカード）。</li>
     <li>対戦中は画面右上の「一時停止」ボタン、またはEsc／Pキーで一時停止できる（オンライン対戦のときは使えない）。</li>
     <li>最大6人まで。3P からは CPU が入る（オンラインでは空いた席が CPU になる）。</li>
     <li>オンライン対戦では、部屋に入った全員が「準備OK」を押すと試合が始まる（もう一度押すと取り消せる）。</li>
@@ -215,7 +215,7 @@ kbd{display:inline-block;min-width:26px;padding:1px 6px;border-radius:6px;backgr
     <li><b>パーマ</b>：パンチ／ボウリングの球を転がす／必殺技は女の子を呼んで体力（％）を回復し、そのあとしばらくダメージアップ。</li>
     <li><b>ノギ</b>：パンチ／名刺を投げる／必殺技は頭痛のあと「F」に変身し、高速で全員を撃ちぬく（最後の1発は大ダメージ）。</li>
     <li><b>ノザキ</b>：鉄パイプでなぐる／拳銃を撃つ／必殺技はキャラの「ドラム」を呼び、ドラムが緑のバンで画面のはしからはしまで突っ込んで全員をはねる。</li>
-    <li><b>スーツ</b>：刀／斬撃／必殺技は「あなたは落単です」のカットインのあと、画面を切りさく居合い（その間は全員停止）。<b>ボス</b>：ノコギリ／木材を投げる（ベニヤ・角材・丸太でダメージがちがう）／必殺技は「オレ」で若返りパワーアップ（たまに「私からなにも」で何も起こらない）。パワーアップ中は大きな丸太を投げる。最後のストックの必殺技は、ふだんと同じ確率で「オレ」で変身し、変身したらずっと続いて、B技でとても大きなリグナムバイタを投げるようになる。<b>アクト</b>：はんだごて（たまに火傷）／マーカーを置き、5つで外側のマーカーを結んだ回路になって、囲んだ内側が爆発／必殺技は白目で時間停止（回路が爆発するまで。このときの回路はダメージとふっとばしが強くなる）。<b>ヤニ</b>：タバコ／マイコンカーが少し追いかけて爆発／必殺技は「php」でハッキング（背景もハッキング画面になり、全員に30%）。<b>タスク</b>：木を植えて育てる／さつまいもを投げる（転がって止まると焼き芋になり、拾った人は70%で20%回復、30%で毒）／必殺技はイエローカード（2枚で退場。3回目の必殺技のとき、だれもイエローカードを持っていなければ「真面目でえらいな！収穫祭を開催しよう！」でさつまいもをたくさん投げる）。<b>サツマイモ</b>：おいもを投げる／必殺技は地面をゆらす。<b>ドラム</b>：音の波／必殺技は緑のバンに乗って突っ込む。</li></ul></div>
+    <li><b>スーツ</b>：刀／斬撃／必殺技は「あなたは落単です」のカットインのあと、画面を切りさく居合い（その間は全員停止）。<b>ボス</b>：ノコギリ／木材を投げる（ベニヤ・角材・丸太でダメージがちがう）／必殺技は「オレ」で若返りパワーアップ（たまに「私からなにも」で何も起こらない）。パワーアップ中は大きな丸太を投げる。最後のストックの必殺技は、ふだんと同じ確率で「オレ」で変身し、変身したらずっと続いて、B技でとても大きなリグナムバイタを投げるようになる。<b>アクト</b>：はんだごて（たまに火傷）／マーカーを置き、5つで外側のマーカーを結んだ回路になって、囲んだ内側が爆発／必殺技は白目で時間停止（回路が爆発するまで。このときの回路はダメージとふっとばしが強くなる）。<b>ヤニ</b>：タバコ／マイコンカーが少し追いかけて爆発／必殺技は「php」でハッキング（背景もハッキング画面になり、全員に30%）。<b>タスク</b>：木を植えて育てる／さつまいもを投げる（転がって止まると焼き芋になり、拾った人は70%で20%回復、30%で毒）／必殺技はイエローカード（2枚で退場。最後のストックの必殺技のとき、だれもイエローカードを持っていなければ「真面目でえらいな！収穫祭を開催しよう！」でさつまいもをたくさん投げる）。<b>サツマイモ</b>：おいもを投げる／必殺技は地面をゆらす。<b>ドラム</b>：音の波／必殺技は緑のバンに乗って突っ込む。</li></ul></div>
 </section>
 
 <script src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js"></script>
@@ -421,15 +421,17 @@ function upd(f){
  // collisions
  const was=f.ground;f.ground=false;f.onPlat=false;const down=f.vy+f.ky>=0,hw=d.size*.8;
  if(down&&f.x>STAGE.x-6&&f.x<STAGE.x+STAGE.w+6&&f.py<=STAGE.y&&f.y>=STAGE.y){f.y=STAGE.y;f.ground=true}
- else if(f.y>STAGE.y&&f.y-d.size*2<STAGE.y+STAGE.h&&f.x>STAGE.x-hw&&f.x<STAGE.x+STAGE.w+hw){
-  if(f.py-d.size*2>=STAGE.y+STAGE.h-2){f.y=STAGE.y+STAGE.h+d.size*2;f.vy=Math.max(f.vy,1);f.ky=Math.max(f.ky,0)}
-  else{f.x=f.x<STAGE.x+STAGE.w/2?STAGE.x-hw:STAGE.x+STAGE.w+hw;f.kx*=-.4;f.vx=0}}
+ else if(f.y>STAGE.y&&f.y-d.size*2<STAGE.y+150){let lo=1e9,hi=-1e9;for(let k=0;k<=4;k++){const sp=stageSpan(Math.max(STAGE.y,f.y-d.size*2*k/4));if(sp){lo=Math.min(lo,sp[0]);hi=Math.max(hi,sp[1])}}
+  if(f.x>lo-hw&&f.x<hi+hw){const cxm=STAGE.x+STAGE.w/2;f.x=f.x<cxm?lo-hw:hi+hw;if((f.x<cxm?-1:1)*f.kx<0)f.kx*=-.4;if((f.x<cxm?-1:1)*f.vx<0)f.vx=0}}
  if(!f.ground&&down&&f.drop<=0)for(const q of PLATS)if(f.x>q.x-4&&f.x<q.x+q.w+4&&f.py<=q.y&&f.y>=q.y){f.y=q.y;f.ground=true;f.onPlat=true}
  if(f.ground){f.vy=0;if(f.ky>0)f.ky=0;if(!was){f.jumps=1;f.upb=false;if(f.mv&&['nair','dair','upb'].includes(Object.keys(MV).find(k=>MV[k]===f.mv)))f.mv=null;if(f.stun<=0)puff(f)}}
  if(!f.ground&&!f.ledge&&f.lcd<=0&&f.stun<=0&&f.brk<=0&&f.vy+f.ky>=-1&&!i.d&&S.ph==='play')
   for(const side of[-1,1]){const ex0=side<0?STAGE.x:STAGE.x+STAGE.w,out=(f.x-ex0)*side;
    if(out>-6&&out<d.size*1.6&&f.y>STAGE.y+d.size*.6&&f.y<STAGE.y+d.size*2.8&&!F.some(o=>o!==f&&o.ledge&&o.ledge.side===side)){f.ledge={side,t:0};f.inv=Math.max(f.inv,40);f.mv=null;sfx(330,.08,'triangle',.04);break}}
  if(f.x<BL.l||f.x>BL.r||f.y<BL.t||f.y>BL.b)ko(f)}
+function stageSpan(y){const r=y-STAGE.y,sx=STAGE.x,w=STAGE.w,h=STAGE.h;if(r<0||r>150)return null;
+ const L=[[0,sx],[8,sx],[h,sx+40],[115,sx+w*.38],[150,sx+w*.5]],R=[[0,sx+w],[8,sx+w],[h,sx+w-40],[120,sx+w*.62],[150,sx+w*.5]];
+ const at=A=>{for(let i=1;i<A.length;i++)if(r<=A[i][0]){const [y0,x0]=A[i-1],[y1,x1]=A[i];return x0+(x1-x0)*((r-y0)/Math.max(1e-6,y1-y0))}return A[A.length-1][1]};return[at(L),at(R)]}
 const REC={nogi:'plane',atsushi:'yoyo',check:'wire',masuda:'susp',hinari:'dunk',udegumi:'warp',yukiya:'rocket'};
 function rcHit(f,x,y,r,m,once=true){const R=f.rc;for(const t of others(f)){if(once&&R.hit.includes(t.n))continue;if(Math.hypot(t.x-x,t.y-t.def.size-y)<r+t.def.size*.7){R.hit.push(t.n);blast(t,f,m)}}}
 function recUpd(f,i,mx){const R=f.rc,d=f.def,s=d.size,dir=R.dir;R.t++;const t=R.t;f.mv=null;f.shield=false;
@@ -560,7 +562,7 @@ function carAt(t,dir){const u=Math.min(1,Math.max(0,(120-t)/120));let x,y,a=0;
  else{const v=(u-.65)/.35,x0=dir>0?W/2+160:W/2-160;x=x0+dir*Math.sin(v*1.57)*120;y=STAGE.y-22+(1-Math.cos(v*1.57))*260;a=v*1.57*dir}
  return{x,y,a}}
 const TOOLD={};
-const LASTSUP={boss:'oreL',hinari:'stockup',atsushi:'help',yukiya:'tt',check:'theater',masuda:'sleep',udegumi:'aiq'};
+const LASTSUP={boss:'oreL',tasuku:'cardL',hinari:'stockup',atsushi:'help',yukiya:'tt',check:'theater',masuda:'sleep',udegumi:'aiq'};
 const STAFF=[{human:true,size:25,col:'#7a1f2e',dark:'#5a1420',p:{top:'#7a1f2e',pants:'#1f1f24',shoes:'#2a2a2e',skin:'#f2cfa8',hair:'short',hc:'#2a1d14',style:'suit',shirt:'#f6f6f6',tie:'#d8a020',mouth:'smile'}},{human:true,size:25,col:'#d8343a',dark:'#9a2026',p:{top:'#d8343a',collar:'#b52a2f',trim:'#ffffff',pants:'#1f1f24',shoes:'#2a2a2e',skin:'#f2cfa8',hair:'fluffy',hc:'#5a3a22',style:'polo',short:true,mouth:'open',blush:true}}];
 function staffPos(i,t0){const ph=i?2.4:0,a=t0*.028*(i?1.25:1)+ph;return{x:STAGE.x+STAGE.w*(.5+.44*Math.sin(a)),y:STAGE.y-Math.abs(Math.sin(t0*.1+ph))*110,face:Math.cos(a)>=0?1:-1}}
 function emiPos(t0,pk,x0){const c=STAGE.x+STAGE.w/2,A=STAGE.w/2-50,ph=Math.asin(Math.max(-1,Math.min(1,(pk-c)/A)));
@@ -588,9 +590,9 @@ function superMove(f){
  if(k==='ore'){if(Math.random()<.3){ov({k:'txt',t:80,a:'私からなにも',b:'#b8bcc6'});sfx(180,.4,'sine',.04)}else{ov({k:'txt',t:45,a:'オレ',b:'#ffd23f'});sfx(150,.3,'square',.05);task(40,()=>{if(!(f.buff&&f.buff.perm))f.buff={k:'young',t:600};ov({k:'txt',t:55,a:'若返りパワーアップ！',b:'#7fe08a'});spark(f.x,f.y-f.def.size*1.5,'#ffd23f',30,6);sfx(990,.4,'triangle',.06)})}return}
  if(k==='tstop'){S.tstop={n,t:600};S.ov=S.ov.filter(o=>o.k!=='tst');ov({k:'tst',t:600,n});ov({k:'txt',t:50,a:'時間停止！',b:'#d6e4ff'});sfx(200,.8,'sine',.07);return}
  if(k==='php'){ov({k:'hack',t:120,n});for(let j=0;j<10;j++)task(6+j*8,()=>sfx(900+((j*137)%600),.04,'square',.03));task(92,()=>{ov({k:'flash',t:6});for(const t of others(f))blast(t,f,{dmg:30,base:7,gr:.13,ang:60});S.shake=10;sfx(70,.5,'sawtooth',.08)});return}
- if(k==='card'&&(f.supN=(f.supN||0)+1)===3&&others(f).every(t=>!(t.cards>0))){ov({k:'txt',t:55,a:'真面目でえらいな！',b:'#ffe066'});sfx(520,.3,'triangle',.06);task(50,()=>{ov({k:'txt',t:80,a:'収穫祭を開催しよう！',b:'#d98aff'});sfx(780,.3,'triangle',.05)});
+ if(k==='cardL'&&others(f).every(t=>t.dead||t.out||!(t.cards>0))){ov({k:'txt',t:55,a:'真面目でえらいな！',b:'#ffe066'});sfx(520,.3,'triangle',.06);task(50,()=>{ov({k:'txt',t:80,a:'収穫祭を開催しよう！',b:'#d98aff'});sfx(780,.3,'triangle',.05)});
   for(let j=0;j<18;j++)task(58+j*5,()=>{if(f.dead||f.out)return;const dir=j%2?1:-1;proj(f,'imo2',{x:f.x+dir*14,y:f.y-f.def.size*1.4,vx:dir*(2.5+Math.random()*6.5),vy:-6-Math.random()*5});if(j%3===0)sfx(300+Math.random()*200,.08,'square',.04)});return}
- else if(k==='card'){ov({k:'txt',t:40,a:'ピーッ！',b:'#ffffff'});sfx(2400,.4,'square',.05);
+ else if(k==='card'||k==='cardL'){ov({k:'txt',t:40,a:'ピーッ！',b:'#ffffff'});sfx(2400,.4,'square',.05);
   task(30,()=>{let any=false;for(const t of others(f)){if(t.dead||t.out)continue;if(Math.random()<.5){any=true;t.cards=(t.cards||0)+1;const red=t.cards>=2;ov({k:'ycard',t:80,n:t.n,a:red?2:1});sfx(red?300:1800,.2,'square',.05);
     if(red)task(50,()=>{if(t.out)return;t.cards=0;ov({k:'txt',t:70,a:t.def.name+' 退場！',b:'#ff3b3b'});t.inv=0;t.dead=0;if(S.mode!=='solo')t.stocks=1;ko(t)})}}
    if(!any)ov({k:'txt',t:50,a:'ノーファウル',b:'#c9ced6'})});return}
@@ -1136,7 +1138,7 @@ function drawOv(w){
    const bx=W/2-300,by=70,bw=600,bh=330;cx.fillStyle='#111a2c';cx.strokeStyle='#5ef0ff';cx.lineWidth=3;cx.beginPath();cx.roundRect(bx,by,bw,bh,18);cx.fill();cx.stroke();
    cx.fillStyle='#5ef0ff';cx.font='800 18px "M PLUS Rounded 1c",sans-serif';cx.textAlign='left';cx.fillText('🤖 AIアシスタント',bx+22,by+34);
    const bub=(x,y,w2,txt,me)=>{cx.fillStyle=me?'#2f8fdf':'#2a3550';cx.beginPath();cx.roundRect(x,y,w2,44,14);cx.fill();cx.fillStyle='#fff';cx.font='800 20px "M PLUS Rounded 1c",sans-serif';cx.textAlign='left';cx.fillText(txt,x+16,y+29)};
-   if(t0>6)bub(bx+bw-372,by+56,350,'AIに誰を攻撃すればいい？',1);
+   if(t0>6)bub(bx+bw-372,by+56,350,'誰を攻撃すればいい？',1);
    if(t0>30){const dots='.'.repeat(1+((t0/8|0)%3));bub(bx+22,by+116,t0<125?250:420,t0<125?'計算中'+dots:'答え：'+nm+' を攻撃！',0)}
    if(t0>30&&t0<125){const pr=Math.min(1,(t0-30)/90);cx.fillStyle='#22304a';cx.fillRect(bx+22,by+180,bw-44,14);cx.fillStyle='#5ef0ff';cx.fillRect(bx+22,by+180,(bw-44)*pr,14);
     cx.font='14px monospace';cx.fillStyle='#7fa8c8';for(let r=0;r<5;r++){let st='';for(let c=0;c<6;c++)st+=((Math.sin((t0+r*7+c*13)*1.7)*1e4)%1).toFixed(3).replace('-','')+' ';cx.fillText(st,bx+22,by+218+r*18)}
