@@ -14,6 +14,10 @@ LAYOUT: 小さな題 → すぐ筐体 → 下に操作表 */
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}
+html.playing,html.playing body{overflow:hidden;height:100%;overscroll-behavior:none;touch-action:none}
+html.playing body{position:fixed;inset:0;width:100%}
+html.playing header.top,html.playing section.how,html.playing footer{display:none}
+html.playing main.band{padding-top:4px!important;padding-bottom:4px!important}
 #cv,.scr{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "M PLUS Rounded 1c",system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(16px,3vw,36px) max(4vw,12px)}
@@ -79,7 +83,8 @@ button:focus-visible{outline:3px solid var(--y);outline-offset:2px}
 </style>
 <main class="band" style="padding-top:14px">
 <div class="cab"><div class="scr titleon">
-<canvas id="cv" width="960" height="540" aria-label="ゲーム画面"></canvas><div id="selbar" aria-hidden="true"><canvas class="mir" width="480" height="270"></canvas><div class="sc l"><div class="pr"><button type="button" class="ar" data-d="-1" aria-label="前のキャラ">◀</button><img alt="" hidden><canvas width="160" height="160" hidden></canvas><button type="button" class="ar" data-d="1" aria-label="次のキャラ">▶</button></div><b></b></div><div class="sc r"><div class="pr"><button type="button" class="ar" data-d="-1" aria-label="前のキャラ">◀</button><img alt="" hidden><canvas width="160" height="160" hidden></canvas><button type="button" class="ar" data-d="1" aria-label="次のキャラ">▶</button></div><b></b></div></div><style>#fx{position:absolute;left:0;top:0;width:100%;height:56.25%;pointer-events:none;z-index:2;overflow:hidden}#fx img{position:absolute;display:none;object-fit:cover;box-sizing:border-box;transform-origin:50% 50%}</style>
+<canvas id="cv" width="960" height="540" aria-label="ゲーム画面"></canvas><div id="selbar" aria-hidden="true"><canvas class="mir" width="480" height="270"></canvas><div class="sc l"><div class="pr"><button type="button" class="ar" data-d="-1" aria-label="前のキャラ">◀</button><img alt="" hidden><canvas width="160" height="160" hidden></canvas><button type="button" class="ar" data-d="1" aria-label="次のキャラ">▶</button></div><b></b></div><div class="sc r"><div class="pr"><button type="button" class="ar" data-d="-1" aria-label="前のキャラ">◀</button><img alt="" hidden><canvas width="160" height="160" hidden></canvas><button type="button" class="ar" data-d="1" aria-label="次のキャラ">▶</button></div><b></b></div></div><style>#fx{position:absolute;left:0;top:0;width:100%;height:56.25%;pointer-events:none;z-index:2;overflow:hidden}#fx img{position:absolute;display:none;object-fit:cover;box-sizing:border-box;transform-origin:50% 50%}
+#fx img[id^=hr]{object-position:50% 8%}</style>
 <button class="mute" id="mute" type="button">音：ON</button><button class="mute" id="pz" type="button" style="right:96px" hidden>一時停止</button><button class="mute" id="fs" type="button" style="right:auto;left:10px" hidden>全画面</button><span id="soloui" hidden><button class="mute" id="rst0" type="button" style="right:auto;left:10px;top:54px">ダメージを0に</button><button class="mute" id="soloq" type="button" style="right:auto;left:10px;top:98px">練習をやめる</button><button class="mute" id="soloL" type="button" style="right:10px;top:54px">最後の必殺：OFF</button></span>
 <style>
 .scr{container-type:inline-size}
@@ -108,7 +113,7 @@ button:focus-visible{outline:3px solid var(--y);outline-offset:2px}
 <div class="over" id="menu">
   <div class="row" id="rdyw"><button class="go sm" id="nready" type="button" style="background:#3aa65a;box-shadow:0 4px 0 #1f6b37" hidden>準備OK</button></div>
   <button class="go" id="start2" type="button" style="font-size:clamp(20px,3.2vw,36px);padding:10px 40px">バトル開始！</button>
-  <p id="ver" style="margin:-4px 0 0;font-size:12px;opacity:.7">更新：12/14 23:15版</p>
+  <p id="ver" style="margin:-4px 0 0;font-size:12px;opacity:.7">更新：12/15 08:00版</p>
   <div class="row seg" id="mode"><span class="lbl">あそびかた</span><button type="button" data-v="cpu" aria-pressed="true">CPUと対戦</button><button type="button" data-v="2p" aria-pressed="false">2人で対戦</button><button type="button" data-v="solo" aria-pressed="false">ひとりで練習</button><button type="button" data-v="net" aria-pressed="false">オンライン対戦</button></div>
   <div class="row" id="net" hidden>
     <span class="lbl">別のパソコンとインターネットで直接つないで対戦</span>
@@ -143,7 +148,7 @@ button:focus-visible{outline:3px solid var(--y);outline-offset:2px}
 .ab [data-k=j]{left:64px;top:0}.ab [data-k=s]{left:0;top:64px}.ab [data-k=a]{left:128px;top:64px}.ab [data-k=b]{left:64px;top:128px}
 .pad button{border:0;border-radius:50%;width:60px;height:60px;background:#2d2440;color:#fff8f2;font-weight:800;font-size:20px;touch-action:none;box-shadow:0 4px 0 #000}
 .pad button.hot{background:var(--y);color:#1b1426;transform:translateY(2px)}
-.ab [data-k=x]{right:-6px;top:-58px;width:66px;height:44px;border-radius:12px;background:#b347d9;font-size:17px}
+.ab [data-k=x]{right:0;top:-58px;width:66px;height:44px;border-radius:12px;background:#b347d9;font-size:17px}
 #cpus select{min-height:44px;border:0;border-radius:10px;padding:6px 10px;font:800 15px "M PLUS Rounded 1c",sans-serif;background:#2d2440;color:#fff8f2}
 .ab [data-k=a]{background:#e8402e}.ab [data-k=b]{background:#2f8fdf}.ab [data-k=j]{background:#3aa65a}
 .rot{margin:0;font-size:13px;font-weight:800;color:#ffd9cf;text-align:center;flex-basis:100%;order:-1}
@@ -298,7 +303,7 @@ function readKeys(n){const i={};for(const k in KEYS[1]){const c=n?KEYS[n][k]:KEY
 function mk(n,key,x,face,cpu){return{n,key,cpu,remote:false,mk:'',tx:x,ty:STAGE.y,def:DEFS[key],x,y:STAGE.y,py:STAGE.y,vx:0,vy:0,kx:0,ky:0,face,ground:true,onPlat:false,jumps:1,dmg:0,stocks:S.stocks,
  mv:null,mt:0,hl:[],stun:0,inv:0,shield:false,sh:60,brk:0,cd:0,upb:false,drop:0,flash:0,dead:0,out:false,inp:{},prev:{},ai:{t:0,mx:0,press:null,dir:null,jump:false,sh:0,jt:0},kos:0,xq:0,lcd:0,ledge:null,sup:false,buff:null,lh:0,keys:0,pcT:0,rc:null,lastUsed:false,slp:0,cards:0,burn:0,ptc:0,psn:0}}
 function startMove(f,k){f.mv=MV[k];f.mk=k;f.mt=0;f.hl=[];sfx(k==='side'?300:500,.06,'triangle',.03)}
-function mul(f,w){const b=f&&f.buff;if(!b)return 1;const M={jack:{atk:2,spd:1.2,wt:1.2},miss:{atk:.5,spd:.9,wt:.6},up:{atk:1.5,wt:1.1},kick:{atk:1.3,spd:1.1},young:{atk:1.4,spd:1.25,wt:1.1}}[b.k];return M&&M[w]||1}
+function mul(f,w){const b=f&&f.buff;if(!b)return 1;const M={jack:{atk:2,spd:1.2,wt:1.2},miss:{atk:.5,spd:.9,wt:.6},up:{atk:1.3,wt:1.05},kick:{atk:1.3,spd:1.1},young:{atk:1.4,spd:1.25,wt:1.1}}[b.k];return M&&M[w]||1}
 function proj(f,k,o={}){
  const d=f.def,sc=d.size/26;const p={x:f.x+f.face*30*sc,y:f.y-d.size,vx:0,vy:0,g:0,o:f,k,life:70,rot:0,pow:mul(f,'atk')};
  if(k==='wind')Object.assign(p,{vx:f.face*10,dmg:5,base:3,gr:.05,ang:30,r:12,life:45});
@@ -1279,7 +1284,7 @@ function selBar(){const sb=$('selbar');if(!sb)return;const t=$('title'),cvE=$('c
   if(c.dataset.k===key&&c.dataset.h==ih)continue;c.dataset.k=key;c.dataset.h=ih;
   if(PICS[key]){im.src=PICS[key];im.style.height=ih+'px';im.hidden=false;cn.hidden=true}
   else{im.hidden=true;cn.hidden=false;cn.style.width=cn.style.height=ih+'px';const g=cn.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,160,160);const sc=d.human?2.5:1.9;g.scale(sc,sc);g.translate(80/sc,d.human?62:48);const z=26/d.size*(d.human?.66:.95);g.scale(z,z);body(g,d,1,{})}}}
-setInterval(()=>{selBar();const a=$('start'),b=$('start2');if(a&&b)b.style.display=a.style.display},120);
+setInterval(()=>{const pl=S.ph!=='menu',de=document.documentElement;if(pl!==de.classList.contains('playing')){de.classList.toggle('playing',pl);if(pl)scrollTo(0,0)}selBar();const a=$('start'),b=$('start2');if(a&&b)b.style.display=a.style.display},120);
 for(const [cl,id] of [['l','c1'],['r','c2']])for(const b of document.querySelectorAll('#selbar .sc.'+cl+' .ar'))b.addEventListener('click',e=>{e.stopPropagation();const ks=Object.keys(DEFS),k=id==='c1'?'c1':'c2';let i=ks.indexOf(S[k]);i=(i+ +b.dataset.d+ks.length)%ks.length;const t=$(id).querySelector('button[data-v="'+ks[i]+'"]');if(t)t.click();selBar()});
 function cpusUI(){const el=$('cpus');el.textContent='';if(S.mode==='net'||S.mode==='solo'||S.n<3){el.hidden=true;return}el.hidden=false;
  const lab=document.createElement('span');lab.className='lbl';lab.textContent='3P からは CPU（ファイターを選べます）';el.appendChild(lab);
