@@ -118,7 +118,7 @@ button:focus-visible{outline:3px solid var(--y);outline-offset:2px}
 <div class="over" id="menu">
   <div class="row" id="rdyw"><button class="go sm" id="nready" type="button" style="background:#3aa65a;box-shadow:0 4px 0 #1f6b37" hidden>準備OK</button></div>
   <button class="go" id="start2" type="button" style="font-size:clamp(20px,3.2vw,36px);padding:10px 40px">バトル開始！</button>
-  <p id="ver" style="margin:-4px 0 0;font-size:12px;opacity:.7">更新：12/15 10:10版</p>
+  <p id="ver" style="margin:-4px 0 0;font-size:12px;opacity:.7">更新：12/15 10:40版</p>
   <div class="row seg" id="mode"><span class="lbl">あそびかた</span><button type="button" data-v="cpu" aria-pressed="true">CPUと対戦</button><button type="button" data-v="2p" aria-pressed="false">2人で対戦</button><button type="button" data-v="solo" aria-pressed="false">ひとりで練習</button><button type="button" data-v="net" aria-pressed="false">オンライン対戦</button></div>
   <div class="row" id="net" hidden>
     <span class="lbl">別のパソコンとインターネットで直接つないで対戦</span>
@@ -166,7 +166,12 @@ button:focus-visible{outline:3px solid var(--y);outline-offset:2px}
  .touch .cab{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;max-width:none;border-radius:14px;padding:8px}
  .touch .pad.on{display:contents}
  .touch .stickw{grid-column:1;grid-row:1}.touch .scr{grid-column:2;grid-row:1}.touch .ab{grid-column:3;grid-row:1}
- .touch #cv{width:100%;height:min(calc(100dvh - 32px),calc((100vw - 390px)*.5625));aspect-ratio:auto;object-fit:contain}}
+ .touch #cv{width:100%;height:min(calc(100dvh - 32px),calc((100vw - 370px)*.5625));aspect-ratio:auto;object-fit:contain}
+ .touch .cab{height:calc(100dvh - 12px);box-sizing:border-box;align-items:stretch}
+ .touch .scr{align-self:center}
+ .touch .stickw{align-self:end;margin:0 2px 14px}
+ .touch .stick{width:146px;height:146px}
+ .touch .ab{align-self:end;margin-bottom:8px}}
 .cab:fullscreen{max-width:none;border-radius:0;height:100%}
 </style>
 <div class="pad" id="pad">
