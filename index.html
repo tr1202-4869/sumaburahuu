@@ -118,7 +118,7 @@ button:focus-visible{outline:3px solid var(--y);outline-offset:2px}
 <div class="over" id="menu">
   <div class="row" id="rdyw"><button class="go sm" id="nready" type="button" style="background:#3aa65a;box-shadow:0 4px 0 #1f6b37" hidden>準備OK</button></div>
   <button class="go" id="start2" type="button" style="font-size:clamp(20px,3.2vw,36px);padding:10px 40px">バトル開始！</button>
-  <p id="ver" style="margin:-4px 0 0;font-size:12px;opacity:.7">更新：12/15 09:55版</p>
+  <p id="ver" style="margin:-4px 0 0;font-size:12px;opacity:.7">更新：12/15 10:10版</p>
   <div class="row seg" id="mode"><span class="lbl">あそびかた</span><button type="button" data-v="cpu" aria-pressed="true">CPUと対戦</button><button type="button" data-v="2p" aria-pressed="false">2人で対戦</button><button type="button" data-v="solo" aria-pressed="false">ひとりで練習</button><button type="button" data-v="net" aria-pressed="false">オンライン対戦</button></div>
   <div class="row" id="net" hidden>
     <span class="lbl">別のパソコンとインターネットで直接つないで対戦</span>
@@ -185,6 +185,15 @@ button:focus-visible{outline:3px solid var(--y);outline-offset:2px}
 .how td:first-child{font-weight:800;white-space:nowrap;padding-right:14px}
 kbd{display:inline-block;min-width:26px;padding:1px 6px;border-radius:6px;background:var(--case);color:#fff8f2;font:800 13px/1.6 "M PLUS Rounded 1c",sans-serif;text-align:center;box-shadow:0 2px 0 #000}
 .how ul{margin:0;padding-left:1.2em}.how li{margin-bottom:4px}
+.how .cwrap{grid-column:1/-1}
+.how .cwh{margin:0 0 8px;font-size:14px;opacity:.8}
+.how details.cw{background:#ffffff14;border:2px solid #00000022;border-radius:12px;margin-bottom:8px;overflow:hidden}
+.how details.cw summary{cursor:pointer;padding:10px 14px;font-weight:800;list-style:none;display:flex;align-items:center;gap:8px;min-height:24px}
+.how details.cw summary::-webkit-details-marker{display:none}
+.how details.cw summary::before{content:'▶';font-size:12px;transition:transform .15s}
+.how details.cw[open] summary::before{transform:rotate(90deg)}
+.how details.cw table{margin:0 0 8px;padding:0 10px}
+.how details.cw td{font-size:14px}
 </style>
 <section class="band how">
   <div><h2>1P のそうさ</h2><table>
@@ -207,8 +216,8 @@ kbd{display:inline-block;min-width:26px;padding:1px 6px;border-radius:6px;backgr
     <li>攻撃が当たると％がたまり、たまるほど遠くへふっとぶ。画面の外まで飛ばされるとストックが1つ減る。</li>
     <li>ステージは「ふつう」「すこしひろい」「ひろい」「とてもひろい」から選べる。「うかぶ台」を「なし」にすると、地面だけのステージになる（オンラインではホストの設定になる）。とてもひろいは画面が少し引いて、足場も多い。オンラインではホストが選んだステージになる。</li>
     <li>「ひとりで練習」は練習あいてと1対1。ストックは減らず、必殺技は5秒で回復する。画面上の「最後の必殺：ON」にすると、必殺技がそのキャラの最後のストック用の特別版になる（何回でも使える）。あいての動きは「動かない」「ジャンプだけ」「CPUとして動く」から選べる。Rキーか画面上の「ダメージを0に」でダメージをリセット、「練習をやめる」でメニューへもどる。</li>
-    <li>復帰技（上＋B技）はキャラごとにちがう。ギャンブラー＝ヨーヨーを投げて引っぱり上がる、ミスター映画館＝ワイヤーでつり上げられる、メガネ＝サスペンダーをのばしてパチンと飛ぶ、パーマ＝バスケのダンク（ボールは下の相手に当たる）、AIマスター＝瞬間移動（方向を入れた向きへ）、すしペロ＝足のロケットで上昇（左右で動ける）、ノギ＝飛行機に乗ってななめ上へ飛ぶ（下で高さを下げられる）。ほかのキャラはふつうの復帰ジャンプ。</li>
-    <li>ストックが残り1つのときの必殺技は特別版（1試合1回）。パーマ＝ストック＋1、ギャンブラー＝必ず「助けに来たぞ！！！お前は1人じゃねぇ！！！」と助けが来てアクトが泣き、3人スロット確定当たり、すしペロ＝ターンテーブル（皿が落ちると即死、落ちなければ全員のダメージをシャッフル。3%の確率でパーマとギャンブラーが落ちる皿を拾ってくれるが、そのときは全員即死。全員いなくなったら引き分け）、ミスター映画館＝全員停止で真っ暗になり「NO MORE 映画泥棒」のカットイン、暗闇の斬撃のあと明るくなると全員にダメージ、メガネ＝「いっけー！」でメガネが光り全員を少し眠らせ、そのあとサッカーボールを蹴る＆パワーアップ、AIマスター＝AIに「誰を攻撃すればいい？」と聞き、計算のあと、いちばんダメージが少ない相手のダメージを、いちばん多い人と同じにする。ボス＝ふだんと同じ確率で変身し、変身したらずっと続いてB技がとても大きなリグナムバイタになる。タスク＝だれもイエローカードを持っていなければ「真面目でえらいな！収穫祭を開催しよう！」でさつまいもをたくさん投げる（持っている人がいればふつうのイエローカード）。</li>
+    <li>復帰技（上＋B技）や、ストックが残り1つのときの特別な必殺技（1試合1回）はキャラごとにちがう。くわしくは「キャラクターの技」の各キャラの説明を見てね。</li>
+    
     <li>対戦中は画面右上の「一時停止」ボタン、またはEsc／Pキーで一時停止できる（オンライン対戦のときは使えない）。</li>
     <li>最大6人まで。3P からは CPU が入る（オンラインでは空いた席が CPU になる）。</li>
     <li>オンライン対戦では、部屋に入った全員が「準備OK」を押すと試合が始まる（もう一度押すと取り消せる）。</li>
@@ -216,16 +225,22 @@ kbd{display:inline-block;min-width:26px;padding:1px 6px;border-radius:6px;backgr
     <li>場外から戻るときは、ステージの角に近づくと自動で崖につかまる。ステージ側か上でのぼる、ジャンプで飛び上がる、近接攻撃でのぼりながら攻撃、反対側か下で手をはなす。つかまった直後は少し無敵。1つの崖には1人まで。</li>
     <li>上＋近接攻撃でかち上げ、空中で下＋近接攻撃はメテオ。シールドは使いすぎると割れる。</li>
     <li>スマホ・タブレットは左のスティックで移動と方向、右のボタンで 近＝近接攻撃、B＝B技、必＝必殺技、盾＝シールド、跳＝ジャンプ。</li></ul></div>
-  <div><h2>キャラクターの技</h2><ul>
-    <li><b>ギャンブラー</b>：ビリヤードのキューでつく／ダーツを投げる／必殺技は「助けに来るか？！」のあと「助けに来たぞ！！！」（たまに誰も来ない）。アクトが泣くか泣かないかのルーレットで、泣いたら3人スロット当たりで全員に大ダメージ、泣かなかったら小ダメージ。</li>
-    <li><b>ミスター映画館</b>：パンチ／ポップコーンを飛ばす／必殺技は画面全体が暗くなりミスター映画館だけがスポットライトで照らされる。ポップコーンがはじけて降ってきて、当たると小さく爆発。ポップコーンは地面や足場に当たると消える。</li>
-    <li><b>メガネ</b>：メガネが光る／メガネを投げる（たまに金のメガネで大ダメージ）／必殺技は画面に文字を出して全員にダメージ。</li>
-    <li><b>AIマスター</b>：自転車でなぐる（たまに「自転車どこいった？」で不発）／パソコンを持って AI 攻撃／必殺技は「けぇりやす」の声で、自転車に乗ったAIマスターといっしょに車・自転車・電車がつぎつぎ押し寄せて全員をはねる（その間AIマスターは無敵）（足場の上ならよけられる）。</li>
-    <li><b>すしペロ</b>：鍬（くわ）／車を突撃させる／必殺技は相手を追いかける車を発射し、当たると大爆発（まわりの相手もまきこむ）。</li>
-    <li><b>パーマ</b>：お好み焼きのヘラ／ボウリングの球を転がす／必殺技は女の子を呼んで体力（％）を回復し、そのあとしばらくダメージアップ。</li>
-    <li><b>ノギ</b>：パンチ／名刺を投げる／必殺技は頭痛のあと「F」に変身し、高速で全員を撃ちぬく（最後の1発は大ダメージ）。</li>
-    <li><b>ノザキ</b>：鉄パイプでなぐる／拳銃を撃つ／必殺技はキャラの「ドラム」を呼び、ドラムが緑のバンで画面のはしからはしまで突っ込んで全員をはねる。</li>
-    <li><b>スーツ</b>：刀／斬撃／必殺技は「あなたは落単です」のカットインのあと、画面を切りさく居合い（その間は全員停止）。<b>ボス</b>：ノコギリ／木材を投げる（ベニヤ・角材・丸太でダメージがちがう）／必殺技は「オレ」で若返りパワーアップ（たまに「私からなにも」で何も起こらない）。パワーアップ中は大きな丸太を投げる。最後のストックの必殺技は、ふだんと同じ確率で「オレ」で変身し、変身したらずっと続いて、B技でとても大きなリグナムバイタを投げるようになる。<b>アクト</b>：はんだごて（たまに火傷）／マーカーを置き、5つで外側のマーカーを結んだ回路になって、囲んだ内側が爆発／必殺技は白目で時間停止（回路が爆発するまで。このときの回路はダメージとふっとばしが強くなる）。<b>ヤニ</b>：タバコ／マイコンカーが少し追いかけて爆発／必殺技は「php」でハッキング（背景もハッキング画面になり、全員に30%）。<b>タスク</b>：木を植えて育てる／さつまいもを投げる（転がって止まると焼き芋になり、拾った人は70%で20%回復、30%で毒）／必殺技はイエローカード（2枚で退場。最後のストックの必殺技のとき、だれもイエローカードを持っていなければ「真面目でえらいな！収穫祭を開催しよう！」でさつまいもをたくさん投げる）。<b>サツマイモ</b>：おいもを投げる／必殺技は地面をゆらす。<b>ドラム</b>：音の波／必殺技は緑のバンに乗って突っ込む。</li></ul></div>
+  <div class="cwrap"><h2>キャラクターの技</h2><p class="cwh">名前を押すと説明が出ます。</p>
+    <details class="cw"><summary><b>ギャンブラー</b>の説明</summary><table><tr><td>近接攻撃</td><td>ビリヤードのキューでつく</td></tr><tr><td>B技</td><td>ダーツを投げる</td></tr><tr><td>必殺技</td><td>「助けに来るか？！」のあと「助けに来たぞ！！！」（たまに誰も来ない）。アクトが泣くか泣かないかのルーレットで、泣いたら3人スロット当たりで全員に大ダメージ、泣かなかったら小ダメージ。</td></tr><tr><td>復帰技</td><td>ヨーヨーを投げて引っぱり上がる</td></tr><tr><td>最後の必殺技</td><td>必ず「助けに来たぞ！！！お前は1人じゃねぇ！！！」と助けが来てアクトが泣き、3人スロット確定当たり</td></tr></table></details>
+    <details class="cw"><summary><b>ミスター映画館</b>の説明</summary><table><tr><td>近接攻撃</td><td>パンチ</td></tr><tr><td>B技</td><td>ポップコーンを飛ばす</td></tr><tr><td>必殺技</td><td>画面全体が暗くなりミスター映画館だけがスポットライトで照らされる。ポップコーンがはじけて降ってきて、当たると小さく爆発。ポップコーンは地面や足場に当たると消える。</td></tr><tr><td>復帰技</td><td>ワイヤーでつり上げられる</td></tr><tr><td>最後の必殺技</td><td>全員停止で真っ暗になり「NO MORE 映画泥棒」のカットイン、暗闇の斬撃のあと明るくなると全員にダメージ</td></tr></table></details>
+    <details class="cw"><summary><b>メガネ</b>の説明</summary><table><tr><td>近接攻撃</td><td>メガネが光る</td></tr><tr><td>B技</td><td>メガネを投げる（たまに金のメガネで大ダメージ）</td></tr><tr><td>必殺技</td><td>画面に文字を出して全員にダメージ。</td></tr><tr><td>復帰技</td><td>サスペンダーをのばしてパチンと飛ぶ</td></tr><tr><td>最後の必殺技</td><td>「いっけー！」でメガネが光り全員を少し眠らせ、そのあとサッカーボールを蹴る＆パワーアップ</td></tr></table></details>
+    <details class="cw"><summary><b>AIマスター</b>の説明</summary><table><tr><td>近接攻撃</td><td>自転車でなぐる（たまに「自転車どこいった？」で不発）</td></tr><tr><td>B技</td><td>パソコンを持って AI 攻撃</td></tr><tr><td>必殺技</td><td>「けぇりやす」の声で、自転車に乗ったAIマスターといっしょに車・自転車・電車がつぎつぎ押し寄せて全員をはねる（その間AIマスターは無敵）（足場の上ならよけられる）。</td></tr><tr><td>復帰技</td><td>瞬間移動（方向を入れた向きへ）</td></tr><tr><td>最後の必殺技</td><td>AIに「誰を攻撃すればいい？」と聞き、計算のあと、いちばんダメージが少ない相手のダメージを、いちばん多い人と同じにする</td></tr></table></details>
+    <details class="cw"><summary><b>すしペロ</b>の説明</summary><table><tr><td>近接攻撃</td><td>鍬（くわ）</td></tr><tr><td>B技</td><td>車を突撃させる</td></tr><tr><td>必殺技</td><td>相手を追いかける車を発射し、当たると大爆発（まわりの相手もまきこむ）。</td></tr><tr><td>復帰技</td><td>足のロケットで上昇（左右で動ける）</td></tr><tr><td>最後の必殺技</td><td>ターンテーブル（皿が落ちると即死、落ちなければ全員のダメージをシャッフル。3%の確率でパーマとギャンブラーが落ちる皿を拾ってくれるが、そのときは全員即死。全員いなくなったら引き分け）</td></tr></table></details>
+    <details class="cw"><summary><b>パーマ</b>の説明</summary><table><tr><td>近接攻撃</td><td>お好み焼きのヘラ</td></tr><tr><td>B技</td><td>ボウリングの球を転がす</td></tr><tr><td>必殺技</td><td>女の子を呼んで体力（％）を回復し、そのあとしばらくダメージアップ。</td></tr><tr><td>復帰技</td><td>バスケのダンク（ボールは下の相手に当たる）</td></tr><tr><td>最後の必殺技</td><td>ストック＋1</td></tr></table></details>
+    <details class="cw"><summary><b>ノギ</b>の説明</summary><table><tr><td>近接攻撃</td><td>パンチ</td></tr><tr><td>B技</td><td>名刺を投げる</td></tr><tr><td>必殺技</td><td>頭痛のあと「F」に変身し、高速で全員を撃ちぬく（最後の1発は大ダメージ）。</td></tr><tr><td>復帰技</td><td>飛行機に乗ってななめ上へ飛ぶ（下で高さを下げられる）</td></tr></table></details>
+    <details class="cw"><summary><b>ノザキ</b>の説明</summary><table><tr><td>近接攻撃</td><td>鉄パイプでなぐる</td></tr><tr><td>B技</td><td>拳銃を撃つ</td></tr><tr><td>必殺技</td><td>キャラの「ドラム」を呼び、ドラムが緑のバンで画面のはしからはしまで突っ込んで全員をはねる。</td></tr><tr><td>復帰技</td><td>ふつうの復帰ジャンプ</td></tr></table></details>
+    <details class="cw"><summary><b>スーツ</b>の説明</summary><table><tr><td>近接攻撃</td><td>刀</td></tr><tr><td>B技</td><td>斬撃</td></tr><tr><td>必殺技</td><td>「あなたは落単です」のカットインのあと、画面を切りさく居合い（その間は全員停止）。</td></tr><tr><td>復帰技</td><td>ふつうの復帰ジャンプ</td></tr></table></details>
+    <details class="cw"><summary><b>ボス</b>の説明</summary><table><tr><td>近接攻撃</td><td>ノコギリ</td></tr><tr><td>B技</td><td>木材を投げる（ベニヤ・角材・丸太でダメージがちがう）</td></tr><tr><td>必殺技</td><td>「オレ」で若返りパワーアップ（たまに「私からなにも」で何も起こらない）。パワーアップ中は大きな丸太を投げる。</td></tr><tr><td>復帰技</td><td>ふつうの復帰ジャンプ</td></tr><tr><td>最後の必殺技</td><td>ふだんと同じ確率で変身し、変身したらずっと続いてB技がとても大きなリグナムバイタになる</td></tr></table></details>
+    <details class="cw"><summary><b>アクト</b>の説明</summary><table><tr><td>近接攻撃</td><td>はんだごて（たまに火傷）</td></tr><tr><td>B技</td><td>マーカーを置き、5つで外側のマーカーを結んだ回路になって、囲んだ内側が爆発</td></tr><tr><td>必殺技</td><td>白目で時間停止（回路が爆発するまで。このときの回路はダメージとふっとばしが強くなる）。</td></tr><tr><td>復帰技</td><td>ふつうの復帰ジャンプ</td></tr></table></details>
+    <details class="cw"><summary><b>ヤニ</b>の説明</summary><table><tr><td>近接攻撃</td><td>タバコ</td></tr><tr><td>B技</td><td>マイコンカーが少し追いかけて爆発</td></tr><tr><td>必殺技</td><td>「php」でハッキング（背景もハッキング画面になり、全員に30%）。</td></tr><tr><td>復帰技</td><td>ふつうの復帰ジャンプ</td></tr></table></details>
+    <details class="cw"><summary><b>タスク</b>の説明</summary><table><tr><td>近接攻撃</td><td>木を植えて育てる</td></tr><tr><td>B技</td><td>さつまいもを投げる（転がって止まると焼き芋になり、拾った人は70%で20%回復、30%で毒）</td></tr><tr><td>必殺技</td><td>イエローカード（2枚で退場）。</td></tr><tr><td>復帰技</td><td>ふつうの復帰ジャンプ</td></tr><tr><td>最後の必殺技</td><td>だれもイエローカードを持っていなければ「真面目でえらいな！収穫祭を開催しよう！」でさつまいもをたくさん投げる（持っている人がいればふつうのイエローカード）</td></tr></table></details>
+    <details class="cw"><summary><b>サツマイモ</b>の説明</summary><table><tr><td>近接攻撃</td><td>おいもを投げる</td></tr><tr><td>必殺技</td><td>地面をゆらす。</td></tr><tr><td>復帰技</td><td>ふつうの復帰ジャンプ</td></tr></table></details>
+    <details class="cw"><summary><b>ドラム</b>の説明</summary><table><tr><td>近接攻撃</td><td>音の波</td></tr><tr><td>必殺技</td><td>緑のバンに乗って突っ込む。</td></tr><tr><td>復帰技</td><td>ふつうの復帰ジャンプ</td></tr></table></details></div>
 </section>
 
 <script src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js"></script>
